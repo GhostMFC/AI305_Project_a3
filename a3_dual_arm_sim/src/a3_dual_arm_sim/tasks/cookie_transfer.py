@@ -27,6 +27,7 @@ class CookieTransferTaskConfig:
     terminate_on_success: bool = True
     require_exact_slots: bool = True
     require_released: bool = False
+    require_right_released: bool = False
 
     def __post_init__(self) -> None:
         if self.success_hold_steps < 1:
@@ -138,6 +139,10 @@ class A3CookieTransferEnv(A3DualArmEnv):
             self._id(mujoco.mjtObj.mjOBJ_GEOM, f"L_finger_{finger}_geom")
             for finger in ("inner", "outer")
         )
+        self._right_finger_geoms = tuple(
+            self._id(mujoco.mjtObj.mjOBJ_GEOM, f"R_finger_{finger}_geom")
+            for finger in ("inner", "outer")
+        )
         self._success_hold_count = 0
         self._source_initially_filled = False
         self._appearance_randomizer = AppearanceRandomizer(self.model)
@@ -171,12 +176,15 @@ class A3CookieTransferEnv(A3DualArmEnv):
 
     def privileged_left_finger_contacts(self, index: int) -> tuple[bool, bool]:
         """Report target-Cookie contact for each left finger from MuJoCo contacts."""
+        return self._finger_contacts(index, self._left_finger_geoms)
+
+    def _finger_contacts(self, index: int, fingers: tuple[int, ...]) -> tuple[bool, bool]:
         cookie_geoms = self._cookie_collision_geoms[index]
         contacts = [False, False]
         for contact_index in range(self.data.ncon):
             contact = self.data.contact[contact_index]
             pair = {int(contact.geom1), int(contact.geom2)}
-            for finger_index, finger_geom in enumerate(self._left_finger_geoms):
+            for finger_index, finger_geom in enumerate(fingers):
                 if finger_geom in pair and bool(pair & cookie_geoms):
                     contacts[finger_index] = True
         return contacts[0], contacts[1]
@@ -467,6 +475,8 @@ class A3CookieTransferEnv(A3DualArmEnv):
         released = not self.task_config.require_released or not any(
             self.privileged_left_finger_contacts(index)
         )
+        if released and self.task_config.require_right_released:
+            released = not any(self._finger_contacts(index, self._right_finger_geoms))
         return footprint_inside and vertically_inside and upright and settled and released
 
     def _cookie_inside_source(self, index: int) -> bool:

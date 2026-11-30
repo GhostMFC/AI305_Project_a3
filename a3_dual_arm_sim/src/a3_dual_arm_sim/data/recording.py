@@ -101,6 +101,7 @@ class LeRobotV3Recorder:
         image_width: int,
         use_videos: bool = False,
         resume: bool = False,
+        streaming_encoding: bool = False,
     ) -> None:
         try:
             from lerobot.datasets.lerobot_dataset import LeRobotDataset
@@ -128,11 +129,16 @@ class LeRobotV3Recorder:
             info = json.loads(info_path.read_text(encoding="utf-8"))
             if len(resumed_episodes) != info.get("total_episodes"):
                 raise RuntimeError("Incomplete save: LeRobot/A3 episode counts differ")
+        writer_options = (
+            {"streaming_encoding": True, "vcodec": "h264", "encoder_threads": 1}
+            if streaming_encoding
+            else {"image_writer_threads": 3}
+        )
         self.dataset = (
             LeRobotDataset.resume(
                 repo_id=repo_id,
                 root=self.root,
-                image_writer_threads=3,
+                **writer_options,
             )
             if resume
             else LeRobotDataset.create(
@@ -146,7 +152,7 @@ class LeRobotV3Recorder:
                 # declaring `image` and writing frames inline in the parquet.
                 features=lerobot_features(image_height, image_width, use_videos=use_videos),
                 use_videos=use_videos,
-                image_writer_threads=3,
+                **writer_options,
             )
         )
         self._context: EpisodeContext | None = None
@@ -184,6 +190,13 @@ class LeRobotV3Recorder:
     def set_episode_metadata(self, metadata: dict[str, Any]) -> None:
         """Privileged provenance is sidecar metadata, never a policy feature."""
         self._randomization_metadata = json.loads(json.dumps(metadata))
+
+    @property
+    def dropped_camera_frames(self) -> int:
+        # LeRobot 0.5.1's streaming writer reports overruns but does not raise on them.
+        writer = getattr(self.dataset, "writer", None)
+        encoder = getattr(writer, "_streaming_encoder", None)
+        return sum(getattr(encoder, "_dropped_frames", {}).values())
 
     def finish_episode(self, success: bool | None = None) -> None:
         if self._context is None:

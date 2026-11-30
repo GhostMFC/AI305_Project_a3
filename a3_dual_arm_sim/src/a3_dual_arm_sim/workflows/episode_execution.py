@@ -152,6 +152,32 @@ class EpisodeExecution:
     def _completed_episode_metadata(self, runner_policy: Any, info: dict) -> dict:
         return {}
 
+    def reset_options(self, seed: int) -> dict[str, Any]:
+        """Use the same scene sampling for evaluation and interactive collection."""
+        return {
+            "randomize_cookies": self.randomize_cookies,
+            "randomize_boxes": self.randomize_boxes,
+            "randomize_source_bin": self.randomize_boxes,
+            "randomize_target_bin": self.randomize_boxes,
+            "source_bin_noise_m": self.source_bin_noise_m,
+            "target_bin_noise_m": self.target_bin_noise_m,
+            "target_bin_yaw_noise_rad": self.target_bin_yaw_noise_rad,
+            "randomization_profile": self.profile or "basic",
+            "appearance_seed": seed,
+            "randomization_settings": self.randomization_settings,
+        }
+
+    def episode_succeeded(self, info: dict[str, Any]) -> bool:
+        expected_source = (
+            len(self.config.cookie_transfer.cookie_source_positions_m) - self.required_cookies
+        )
+        return (
+            bool(info.get("success", False))
+            and int(info.get("cookies_in_target", 0)) == self.required_cookies
+            and int(info.get("cookies_in_source", 0)) == expected_source
+            and not info.get("safety_reason")
+        )
+
     def run_episode(
         self,
         policy: Any,
@@ -173,18 +199,7 @@ class EpisodeExecution:
             env = self.create_env(render_cameras=needs_cameras)
             should_close_env = True
 
-        reset_options = {
-            "randomize_cookies": self.randomize_cookies,
-            "randomize_boxes": self.randomize_boxes,
-            "randomize_source_bin": self.randomize_boxes,
-            "randomize_target_bin": self.randomize_boxes,
-            "source_bin_noise_m": self.source_bin_noise_m,
-            "target_bin_noise_m": self.target_bin_noise_m,
-            "target_bin_yaw_noise_rad": self.target_bin_yaw_noise_rad,
-            "randomization_profile": self.profile or "basic",
-            "appearance_seed": seed,
-            "randomization_settings": self.randomization_settings,
-        }
+        reset_options = self.reset_options(seed)
 
         observation, info = env.reset(seed=seed, options=reset_options)
         self.last_attempt_metadata.update(getattr(env, "randomization_metadata", {}))
@@ -264,21 +279,9 @@ class EpisodeExecution:
         wall_time = time.monotonic() - t_start
         cookies_in_target = int(info.get("cookies_in_target", 0))
         cookies_in_source = int(info.get("cookies_in_source", 0))
-        env_success = bool(info.get("success", False))
-        expected_source = (
-            len(self.config.cookie_transfer.cookie_source_positions_m) - self.required_cookies
-        )
-        success = (
-            env_success
-            and cookies_in_target == self.required_cookies
-            and cookies_in_source == expected_source
-            and not info.get("safety_reason")
-        )
+        success = self.episode_succeeded(info)
         self.last_attempt_metadata.update(self._completed_episode_metadata(runner_policy, info))
         if recorder is not None:
-            success = (
-                success and cookies_in_source == expected_source and not info.get("safety_reason")
-            )
             if hasattr(recorder, "set_episode_metadata"):
                 recorder.set_episode_metadata(self.last_attempt_metadata)
             if success:

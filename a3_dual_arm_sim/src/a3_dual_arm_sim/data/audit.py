@@ -11,6 +11,40 @@ CAMERA_KEYS = (
 )
 
 
+def _audit_teleop_episodes(episodes: list[dict[str, Any]], summary: dict[str, Any]) -> None:
+    """Validate human demonstrations against their recorded task completion."""
+    layout = summary.get("target_layout")
+    required = {"2x5": 10, "2x10": 20}.get(layout)
+    hold = summary.get("required_success_hold_steps", 0)
+    if required is None or hold < 1 or not summary.get("task_instruction"):
+        raise ValueError("Teleop dataset is missing its task completion settings")
+    for episode in episodes:
+        metadata = episode.get("randomization", {})
+        if (
+            episode.get("controller_type") != "human_teleop"
+            or episode.get("stored_action_mode") != "joint_position"
+            or episode.get("task") != summary["task_instruction"]
+            or metadata.get("target_layout") != layout
+            or metadata.get("cookies_in_target") != required
+            or metadata.get("cookies_in_source") != 80 - required
+            or metadata.get("success_hold_count", 0) < hold
+            or metadata.get("safety_reason")
+            or metadata.get("recorded_right_view") != summary.get("recorded_right_view")
+        ):
+            raise ValueError("Teleop episode does not match its recorded completion contract")
+        if layout == "2x10" and metadata.get("target_column_counts") != [10, 10]:
+            raise ValueError("2x10 teleop requires ten released cookies in each column")
+        if layout == "2x5":
+            slots = metadata.get("target_slot_occupancy", [])
+            if (
+                len(slots) != 10
+                or -1 in slots
+                or len(set(slots)) != 10
+                or not metadata.get("target_touches_all_walls")
+            ):
+                raise ValueError("2x5 teleop requires ten occupied slots and complete box fill")
+
+
 def audit_training_dataset(root: Path, *, repo_id: str) -> dict[str, Any]:
     """Fail fast on the parts of the LeRobot v3 contract used by A3 learned policies."""
     root = root.expanduser().resolve()
@@ -78,12 +112,17 @@ def audit_training_dataset(root: Path, *, repo_id: str) -> dict[str, Any]:
         for line in metadata_path.read_text(encoding="utf-8").splitlines()
         if line.strip()
     ]
+    is_teleop = collection_summary.get("policy") == "human_teleop"
     if not episodes or not all(item.get("success") is True for item in episodes):
+        if is_teleop:
+            raise ValueError("Teleop training requires complete successful demonstrations")
         raise ValueError("Training dataset must contain at least one successful expert episode")
     if info.get("total_episodes") != len(episodes):
         raise ValueError("LeRobot and A3 episode metadata counts do not match")
 
-    if collection_summary.get("target_layout") == "2x10":
+    if is_teleop:
+        _audit_teleop_episodes(episodes, collection_summary)
+    elif collection_summary.get("target_layout") == "2x10":
         from a3_dual_arm_sim.tasks.cookie_2x10_plan import Cookie2x10Plan
 
         for episode in episodes:

@@ -130,6 +130,11 @@ class KeyboardTeleopPolicy:
         for target in self._targets():
             self.grippers[target] = float(np.clip(self.grippers[target] + delta, -1.0, 1.0))
 
+    def set_gripper_opening(self, opening: float) -> None:
+        with self._lock:
+            for target in self._targets():
+                self.grippers[target] = float(np.clip(opening, -1.0, 1.0))
+
     def request_stop(self, *, discard: bool = False) -> None:
         with self._lock:
             self.discard_requested = discard
@@ -182,5 +187,9 @@ class KeyboardTeleopPolicy:
             )
 
     def close(self) -> None:
+        self.clear_motion()
+
+    def clear_motion(self) -> None:
         with self._lock:
             self._pressed.clear()
+            self._pending.fill(0.0)

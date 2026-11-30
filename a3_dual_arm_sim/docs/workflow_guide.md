@@ -291,6 +291,8 @@ MUJOCO_GL=egl python examples/benchmark_cookie_batch.py \
 
 ## 7. 场景、遥操作与回放
 
+手动采集装盒示范可使用[键盘和鼠标遥操采集](teleop_capture.md)。该窗口显示三路画面，支持 2×5 和 2×10 多回合录制。
+
 安装 wheel 的用户可在自己的工作目录运行 `a3-sim` 或 `python -m a3_dual_arm_sim.<模块>`；`examples/` 是源码仓库的便利入口。
 
 ### 7.1 场景配置

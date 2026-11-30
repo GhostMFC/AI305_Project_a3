@@ -11,6 +11,7 @@ The +40k fine-tuned checkpoint achieved **9/10 successful episodes (90%)** and a
 ## Project materials
 
 - [Simulation code and installation guide](a3_dual_arm_sim/README.md)
+- [Keyboard and mouse teleoperation with LeRobot recording](a3_dual_arm_sim/docs/teleop_capture.md)
 - [Research and project documentation](docs/)
 - [Project brief](midterm.pdf)
 
