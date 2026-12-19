@@ -1,0 +1,387 @@
+{
+  "start": "2026-12-19T00:49:02.293923+08:00",
+  "parent": "/data/PROJECT/runs/agent_loop/recovery/20261219_003715/2x10_advanced_84190002/student",
+  "branch": "branch",
+  "side": "far",
+  "task": "2x10",
+  "seed": 84190002,
+  "profile": "advanced",
+  "model": "/data/PROJECT/runs/independent/20261218_005006/train/checkpoints/043691/pretrained_model",
+  "instruction": "Fill the target box.",
+  "cut": 145,
+  "done": [],
+  "held": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "protected": false,
+  "replay": true,
+  "takeover": true,
+  "errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "act": 0.0,
+    "warmstart": 0.0,
+    "time": 0.0,
+    "last_action": 0.0,
+    "state": 0.0,
+    "eef": 0.0,
+    "cookie_pos": 0.0,
+    "cookie_quat": 0.0,
+    "box_pos": 0.0,
+    "box_quat": 0.0,
+    "source_pos": 0.0,
+    "source_quat": 0.0,
+    "in_box": 0.0,
+    "columns": 0.0,
+    "finger": 0.0,
+    "contact": 0.0,
+    "box_contact": 0.0,
+    "grip_box": 0.0,
+    "safety": 0.0,
+    "hold": 0.0,
+    "applied": 0.0
+  },
+  "chain_ok": false,
+  "export": false,
+  "force_at": 146,
+  "chunk_start": 100,
+  "frame_mae": {
+    "front": 0.0,
+    "left_wrist": 1.0172526041666666e-05,
+    "right_wrist": 0.0
+  },
+  "columns": [
+    0,
+    0
+  ],
+  "forces": [
+    1.3443764017695494,
+    1.3456611320271368
+  ],
+  "offset": [
+    -2.825003313020741e-06,
+    -0.0045072011806705356,
+    -0.011052964682059173
+  ],
+  "opening": 0.28229644894599915,
+  "release": 0.38025148999913333,
+  "init_error": 0.0,
+  "steps": 1100,
+  "success": false,
+  "cookies_in_target": 10,
+  "failure_reason": "batch phase timeout; contacts=[1.3812749790457737, 1.3824262805230902]",
+  "safety_reason": null,
+  "phase": "FAILED",
+  "reason": "batch phase timeout; contacts=[1.3812749790457737, 1.3824262805230902]",
+  "reports": [
+    {
+      "cookies": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "released": true,
+      "origin": "student_lift"
+    },
+    {
+      "cookies": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "lifted": 5,
+      "lift_heights_m": [
+        0.08033257121049309,
+        0.08033377243332895,
+        0.08032839371841416,
+        0.08032412160159952,
+        0.080323748814351
+      ],
+      "released": true,
+      "grasp": 2,
+      "planned_count": 5,
+      "skipped": false
+    },
+    {
+      "cookies": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "lifted": 5,
+      "lift_heights_m": [
+        0.08031644826238793,
+        0.08032220177548266,
+        0.08032052603334927,
+        0.08032049442219424,
+        0.08032214577581986
+      ],
+      "released": false,
+      "grasp": 3,
+      "planned_count": 5,
+      "skipped": false
+    }
+  ],
+  "phases": [
+    [
+      145,
+      "MOVE_TO_SLOT"
+    ],
+    [
+      192,
+      "DESCEND_TO_PLACE"
+    ],
+    [
+      219,
+      "OPEN"
+    ],
+    [
+      227,
+      "RETRACT"
+    ],
+    [
+      244,
+      "VERIFY_RELEASE"
+    ],
+    [
+      250,
+      "SELECT_COOKIE"
+    ],
+    [
+      251,
+      "APPROACH"
+    ],
+    [
+      269,
+      "PRE_CLOSE"
+    ],
+    [
+      279,
+      "DESCEND"
+    ],
+    [
+      311,
+      "CLOSE"
+    ],
+    [
+      344,
+      "LIFT"
+    ],
+    [
+      413,
+      "MOVE_TO_SLOT"
+    ],
+    [
+      461,
+      "DESCEND_TO_PLACE"
+    ],
+    [
+      488,
+      "OPEN"
+    ],
+    [
+      496,
+      "RETRACT"
+    ],
+    [
+      513,
+      "VERIFY_RELEASE"
+    ],
+    [
+      519,
+      "SELECT_COOKIE"
+    ],
+    [
+      520,
+      "APPROACH"
+    ],
+    [
+      538,
+      "PRE_CLOSE"
+    ],
+    [
+      548,
+      "DESCEND"
+    ],
+    [
+      580,
+      "CLOSE"
+    ],
+    [
+      610,
+      "LIFT"
+    ],
+    [
+      679,
+      "MOVE_TO_SLOT"
+    ]
+  ],
+  "safety": false,
+  "rounds": [
+    {
+      "c": 63,
+      "r": 224,
+      "touch": 37,
+      "lift": 116,
+      "transport": 159,
+      "hit": 221,
+      "held": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "base": [],
+      "new": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lost": [],
+      "cols": [
+        5,
+        0
+      ],
+      "jump": 0,
+      "end": 245,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    },
+    {
+      "c": 327,
+      "r": 493,
+      "touch": 316,
+      "lift": 379,
+      "transport": 427,
+      "hit": 490,
+      "held": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "new": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "lost": [],
+      "cols": [
+        10,
+        0
+      ],
+      "jump": 0,
+      "end": 514,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    },
+    {
+      "c": 593,
+      "r": null,
+      "touch": 584,
+      "lift": 645,
+      "transport": 693,
+      "hit": null,
+      "held": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "new": [],
+      "lost": [],
+      "cols": [
+        10,
+        0
+      ],
+      "jump": null,
+      "end": 1100,
+      "stable": false,
+      "before_ok": true,
+      "net": 0,
+      "ok": false
+    }
+  ],
+  "L": 955,
+  "starts": 906,
+  "first_delta": [
+    0.004078548510780822,
+    0.008349850983897511,
+    0.007471320032778284,
+    0.004197171505480934,
+    0.010735271171548877,
+    0.014159577522930844,
+    0.002343740206595113,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_delta": [
+    0.03845325181160497,
+    0.04980833014953712,
+    0.050000000000000044,
+    0.050000000000000044,
+    0.05,
+    0.04619127922525182,
+    0.050000000000000044,
+    0.08000000000000002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "right_drift": 0.0,
+  "error": "ValueError: 官方未成功或不安全",
+  "end": "2026-12-19T00:52:56.598186+08:00"
+}

@@ -1,0 +1,44 @@
+{
+  "diagnosis": {
+    "case_id": "baseline_parent_2x5_basic_fixed1000_seed22001",
+    "request_id": "20261219_145000_000001",
+    "provider": "yundou-gpt",
+    "model": "gpt-6.3-astra",
+    "assessment": "insufficient_evidence",
+    "failure_phase": "unknown",
+    "viewed_steps": [
+      0,
+      1000,
+      1800,
+      2300,
+      2600,
+      2801,
+      3000,
+      3400,
+      3800,
+      4200,
+      4204,
+      5999
+    ],
+    "evidence_steps": [
+      0,
+      1000,
+      1800,
+      2300,
+      2600,
+      2801,
+      3000,
+      3800,
+      4204,
+      5999
+    ],
+    "first_error_step": null,
+    "first_visible_step": null,
+    "consequence_step": 5999,
+    "near_step": null,
+    "far_step": null,
+    "explanation": "第0步目标盒为空，第1000步已有一组黄色物件。第1800、2600、3800步夹爪位于料盘一侧，第2300、4204步腕视图中两指之间未见明确夹持的物件。第2801步夹爪伸入目标盒，第3000步撤开后仍只见一组物件。第5999步正面和腕视图显示物件集中在盒子一端，另一端仍明显空着。采样间隔较大，未连续拍到夹取、提起和转移过程，无法区分未夹住、途中滑落或其他原因，也无法定位全回合首次错误动作及首次可见异常。"
+  },
+  "visual_points": false,
+  "physical_screening_required": true
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "A3 teacher preview",
+    "description": "Connects a Windows DSH preset to the local WSL simulation for status and RGB observations. Actions and branch creation are not exposed."
+  }
+}

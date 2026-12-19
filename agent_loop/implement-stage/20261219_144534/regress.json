@@ -1,0 +1,562 @@
+{
+  "start": {
+    "pid": 2632232,
+    "time": "2026-12-19T15:03:56.321081+08:00",
+    "point": {
+      "step": 195,
+      "side": "near",
+      "done": [],
+      "held": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "screen": {
+        "ok": true,
+        "reason": "held_five"
+      },
+      "chunk": 3,
+      "chunk_start": 150,
+      "columns": [
+        0,
+        0
+      ],
+      "min_center_z": 0.079636562437151,
+      "reason": "held_five_before_box_contact"
+    },
+    "original": "20261219_004531_320412"
+  },
+  "end": {
+    "time": "2026-12-19T15:07:23.464020+08:00",
+    "seconds": 207.14253946294775
+  },
+  "receipt": {
+    "start": "2026-12-19T15:03:56.332299+08:00",
+    "physics_only": true,
+    "parent": "/data/PROJECT/runs/agent_loop/recovery/20261219_003715/2x10_advanced_84190002/student",
+    "branch": "branch",
+    "side": "near",
+    "task": "2x10",
+    "seed": 84190002,
+    "profile": "advanced",
+    "model": "/data/PROJECT/runs/independent/20261218_005006/train/checkpoints/043691/pretrained_model",
+    "instruction": "Fill the target box.",
+    "cut": 195,
+    "done": [],
+    "held": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "protected": false,
+    "replay": true,
+    "takeover": true,
+    "errors": {
+      "qpos": 0.0,
+      "qvel": 0.0,
+      "ctrl": 0.0,
+      "act": 0.0,
+      "warmstart": 0.0,
+      "time": 0.0,
+      "last_action": 0.0,
+      "state": 0.0,
+      "eef": 0.0,
+      "cookie_pos": 0.0,
+      "cookie_quat": 0.0,
+      "box_pos": 0.0,
+      "box_quat": 0.0,
+      "source_pos": 0.0,
+      "source_quat": 0.0,
+      "in_box": 0.0,
+      "columns": 0.0,
+      "finger": 0.0,
+      "contact": 0.0,
+      "box_contact": 0.0,
+      "grip_box": 0.0,
+      "safety": 0.0,
+      "hold": 0.0,
+      "applied": 0.0
+    },
+    "chain_ok": true,
+    "export": false,
+    "force_at": 196,
+    "chunk_start": 150,
+    "frame_mae": {},
+    "columns": [
+      0,
+      0
+    ],
+    "forces": [
+      1.494766952425048,
+      1.4927330526506286
+    ],
+    "offset": [
+      -6.834972495765521e-06,
+      -0.004467605250853461,
+      -0.011026677072740947
+    ],
+    "opening": 0.27930039167404175,
+    "release": 0.38008396910784886,
+    "init_error": 0.0,
+    "transit_adjustment": {
+      "batch": 3,
+      "phase_step": 90,
+      "pitch_deg": -6,
+      "local_delta_m": [
+        -0.002,
+        0,
+        0.001
+      ]
+    },
+    "steps": 1121,
+    "success": true,
+    "cookies_in_target": 20,
+    "failure_reason": null,
+    "safety_reason": null,
+    "phase": "OPEN",
+    "reason": null,
+    "reports": [
+      {
+        "cookies": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "released": true,
+        "origin": "student_lift"
+      },
+      {
+        "cookies": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "lifted": 5,
+        "lift_heights_m": [
+          0.08034556929883185,
+          0.08034355793019599,
+          0.0803338067983268,
+          0.08033051102325794,
+          0.0803264651997474
+        ],
+        "released": true,
+        "grasp": 2,
+        "planned_count": 5,
+        "skipped": false
+      },
+      {
+        "cookies": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "lifted": 5,
+        "lift_heights_m": [
+          0.08032900812098798,
+          0.08032447755427063,
+          0.08032375161542193,
+          0.08032312472739966,
+          0.08032283225581871
+        ],
+        "released": true,
+        "grasp": 3,
+        "planned_count": 5,
+        "skipped": false
+      },
+      {
+        "cookies": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "lifted": 5,
+        "lift_heights_m": [
+          0.08029497250303463,
+          0.08029474577146545,
+          0.08030239108239079,
+          0.08030788747039563,
+          0.08030944251590633
+        ],
+        "released": false,
+        "grasp": 4,
+        "planned_count": 5,
+        "skipped": false
+      }
+    ],
+    "phases": [
+      [
+        195,
+        "MOVE_TO_SLOT"
+      ],
+      [
+        203,
+        "DESCEND_TO_PLACE"
+      ],
+      [
+        230,
+        "OPEN"
+      ],
+      [
+        238,
+        "RETRACT"
+      ],
+      [
+        255,
+        "VERIFY_RELEASE"
+      ],
+      [
+        261,
+        "SELECT_COOKIE"
+      ],
+      [
+        262,
+        "APPROACH"
+      ],
+      [
+        280,
+        "PRE_CLOSE"
+      ],
+      [
+        290,
+        "DESCEND"
+      ],
+      [
+        322,
+        "CLOSE"
+      ],
+      [
+        355,
+        "LIFT"
+      ],
+      [
+        424,
+        "MOVE_TO_SLOT"
+      ],
+      [
+        472,
+        "DESCEND_TO_PLACE"
+      ],
+      [
+        499,
+        "OPEN"
+      ],
+      [
+        507,
+        "RETRACT"
+      ],
+      [
+        524,
+        "VERIFY_RELEASE"
+      ],
+      [
+        530,
+        "SELECT_COOKIE"
+      ],
+      [
+        531,
+        "APPROACH"
+      ],
+      [
+        549,
+        "PRE_CLOSE"
+      ],
+      [
+        559,
+        "DESCEND"
+      ],
+      [
+        591,
+        "CLOSE"
+      ],
+      [
+        621,
+        "LIFT"
+      ],
+      [
+        690,
+        "MOVE_TO_SLOT"
+      ],
+      [
+        792,
+        "DESCEND_TO_PLACE"
+      ],
+      [
+        819,
+        "OPEN"
+      ],
+      [
+        827,
+        "RETRACT"
+      ],
+      [
+        844,
+        "VERIFY_RELEASE"
+      ],
+      [
+        850,
+        "SELECT_COOKIE"
+      ],
+      [
+        851,
+        "APPROACH"
+      ],
+      [
+        875,
+        "PRE_CLOSE"
+      ],
+      [
+        885,
+        "DESCEND"
+      ],
+      [
+        917,
+        "CLOSE"
+      ],
+      [
+        948,
+        "LIFT"
+      ],
+      [
+        1017,
+        "MOVE_TO_SLOT"
+      ],
+      [
+        1086,
+        "DESCEND_TO_PLACE"
+      ],
+      [
+        1115,
+        "OPEN"
+      ]
+    ],
+    "safety": false,
+    "rounds": [
+      {
+        "c": 63,
+        "r": 236,
+        "touch": 37,
+        "lift": 116,
+        "transport": 164,
+        "hit": 232,
+        "held": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "base": [],
+        "new": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "lost": [],
+        "cols": [
+          5,
+          0
+        ],
+        "jump": 0,
+        "end": 257,
+        "stable": true,
+        "before_ok": true,
+        "net": 5,
+        "ok": true
+      },
+      {
+        "c": 338,
+        "r": 504,
+        "touch": 327,
+        "lift": 390,
+        "transport": 438,
+        "hit": 501,
+        "held": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "base": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "new": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "lost": [],
+        "cols": [
+          10,
+          0
+        ],
+        "jump": 0,
+        "end": 525,
+        "stable": true,
+        "before_ok": true,
+        "net": 5,
+        "ok": true
+      },
+      {
+        "c": 604,
+        "r": 824,
+        "touch": 594,
+        "lift": 656,
+        "transport": 704,
+        "hit": 821,
+        "held": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "base": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "new": [
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "lost": [],
+        "cols": [
+          10,
+          5
+        ],
+        "jump": 0,
+        "end": 845,
+        "stable": true,
+        "before_ok": true,
+        "net": 5,
+        "ok": true
+      },
+      {
+        "c": 931,
+        "r": 1120,
+        "touch": 922,
+        "lift": 983,
+        "transport": 1031,
+        "hit": 1117,
+        "held": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "base": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "new": [
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "lost": [],
+        "cols": [
+          10,
+          10
+        ],
+        "jump": 0,
+        "end": 1121,
+        "stable": true,
+        "before_ok": true,
+        "net": 5,
+        "ok": true
+      }
+    ],
+    "L": 926,
+    "starts": 877,
+    "first_delta": [
+      0.012567770176455495,
+      0.005196624183201104,
+      0.018917325591927603,
+      0.02424075032249995,
+      0.050000000000000044,
+      0.04621012090198262,
+      0.04039949927580477,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_delta": [
+      0.030329996745748433,
+      0.050000000000000044,
+      0.050000000000000044,
+      0.050000000000000044,
+      0.050000000000000044,
+      0.050000000000000044,
+      0.050000000000000044,
+      0.08000000000000002,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "right_drift": 0.0,
+    "end": "2026-12-19T15:07:23.463471+08:00"
+  },
+  "ok": true,
+  "temporary_bytes": {
+    "receipt.json": 7651,
+    "physics.npz": 20455248
+  }
+}

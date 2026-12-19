@@ -1,0 +1,539 @@
+{
+  "matched_raw_episodes": 2753,
+  "verified_candidates": 2103,
+  "verified_video_indices": 6321,
+  "split": {
+    "2x5|basic|True": {
+      "available": 200,
+      "drawn": 128
+    },
+    "2x5|basic|False": {
+      "available": 867,
+      "drawn": 0
+    },
+    "2x5|medium|True": {
+      "available": 100,
+      "drawn": 100
+    },
+    "2x5|medium|False": {
+      "available": 118,
+      "drawn": 28
+    },
+    "2x5|advanced|True": {
+      "available": 100,
+      "drawn": 100
+    },
+    "2x5|advanced|False": {
+      "available": 118,
+      "drawn": 28
+    },
+    "2x10|basic|True": {
+      "available": 100,
+      "drawn": 100
+    },
+    "2x10|basic|False": {
+      "available": 198,
+      "drawn": 28
+    },
+    "2x10|medium|True": {
+      "available": 50,
+      "drawn": 50
+    },
+    "2x10|medium|False": {
+      "available": 100,
+      "drawn": 78
+    },
+    "2x10|advanced|True": {
+      "available": 50,
+      "drawn": 50
+    },
+    "2x10|advanced|False": {
+      "available": 102,
+      "drawn": 78
+    }
+  },
+  "blocked_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    22000,
+    22001,
+    22002,
+    22003,
+    22004,
+    22005,
+    22006,
+    22007,
+    22008,
+    22009,
+    22010,
+    22011,
+    22012,
+    22013,
+    22014,
+    22015,
+    22016,
+    22017,
+    22018,
+    22019,
+    22020,
+    22021,
+    22022,
+    22023,
+    22024,
+    22025,
+    22026,
+    22027,
+    22028,
+    22029,
+    22050,
+    22051,
+    22052,
+    22053,
+    22054,
+    22055,
+    22056,
+    22057,
+    22058,
+    22059,
+    210000,
+    210001,
+    210002,
+    210003,
+    210004,
+    210100,
+    210101,
+    210102,
+    210103,
+    210104,
+    910000,
+    910001,
+    910002,
+    910003,
+    910004,
+    910006,
+    910007,
+    910008,
+    910009,
+    910010,
+    910011,
+    910012,
+    910013,
+    910014,
+    910015,
+    910016,
+    910017,
+    910018,
+    910019,
+    910020,
+    910021,
+    910022,
+    910023,
+    910024,
+    910025,
+    910026,
+    910028,
+    910029,
+    910030,
+    910031,
+    910032,
+    910033,
+    910034,
+    910035,
+    910036,
+    910037,
+    910038,
+    910039,
+    910100,
+    910102,
+    910103,
+    910104,
+    910105,
+    910106,
+    910110,
+    910112,
+    910113,
+    910115,
+    910117,
+    910118,
+    910119,
+    910121,
+    910124,
+    910125,
+    910126,
+    910127,
+    910128,
+    910129,
+    910130,
+    910131,
+    910133,
+    910136,
+    910137,
+    910138,
+    910139,
+    910200,
+    910201,
+    910202,
+    910203,
+    910204,
+    910206,
+    910207,
+    910208,
+    910209,
+    910210,
+    910211,
+    910214,
+    910215,
+    910218,
+    910219,
+    910220,
+    910222,
+    910223,
+    910225,
+    910226,
+    910227,
+    910228,
+    910229,
+    910231,
+    910233,
+    910234,
+    910235,
+    910236,
+    910237,
+    910239,
+    910300,
+    910301,
+    910302,
+    910303,
+    910304,
+    910305,
+    910306,
+    910307,
+    910308,
+    910309,
+    910310,
+    910311,
+    910312,
+    910313,
+    910314,
+    910315,
+    910316,
+    910317,
+    910318,
+    910319,
+    910320,
+    910321,
+    910322,
+    910323,
+    910324,
+    910325,
+    910326,
+    910327,
+    910328,
+    910329,
+    910330,
+    910331,
+    910332,
+    910333,
+    910334,
+    910335,
+    910336,
+    910337,
+    910338,
+    910339,
+    910400,
+    910401,
+    910404,
+    910405,
+    910407,
+    910408,
+    910409,
+    910412,
+    910414,
+    910417,
+    910419,
+    910421,
+    910422,
+    910423,
+    910425,
+    910426,
+    910427,
+    910429,
+    910430,
+    910432,
+    910433,
+    910435,
+    910436,
+    910437,
+    910439,
+    910502,
+    910503,
+    910505,
+    910509,
+    910510,
+    910511,
+    910512,
+    910513,
+    910514,
+    910515,
+    910516,
+    910517,
+    910518,
+    910520,
+    910521,
+    910522,
+    910523,
+    910524,
+    910525,
+    910526,
+    910527,
+    910530,
+    910531,
+    910532,
+    910533,
+    910534,
+    910537,
+    910538,
+    910539,
+    8046885,
+    8089748,
+    8131648,
+    8183353,
+    8284197,
+    8324354,
+    8325360,
+    8381332,
+    8569868,
+    8923312,
+    8939102,
+    8939676,
+    23373891,
+    25097537,
+    28189758,
+    29701259,
+    30925392,
+    32351884,
+    35792629,
+    42146352,
+    52019931,
+    60177879,
+    60896299,
+    65923358,
+    964166866,
+    1132498657,
+    1531610263,
+    1535771853,
+    1586191057,
+    1643813083,
+    1650282133,
+    1674290282,
+    1729041350,
+    1812417969,
+    1886936715,
+    1891595582
+  ],
+  "qualified": {
+    "2x5|basic": 1067,
+    "2x5|medium": 218,
+    "2x5|advanced": 218,
+    "2x10|basic": 298,
+    "2x10|medium": 150,
+    "2x10|advanced": 152
+  },
+  "N": {
+    "2x5": 143656,
+    "2x10": 382096
+  },
+  "B": {
+    "2x5": 8979,
+    "2x10": 23881
+  },
+  "T": 32860,
+  "M": 16430,
+  "W": 822,
+  "tails": {
+    "2x5": 8,
+    "2x10": 16
+  },
+  "samples": 525752,
+  "old_panel_overlap": 0,
+  "selection_seed": 123,
+  "excluded_plan_only": 4,
+  "catalog_size": 2107,
+  "selected_evidence": {
+    "2x5|lift_intervals": 328,
+    "2x5|layout_and_command": 53,
+    "2x5|grasp_reports": 3,
+    "2x10|lift_intervals": 363,
+    "2x10|grasp_reports": 21
+  },
+  "stats": {
+    "task=2x5": {
+      "episodes": 384,
+      "frames": 162472,
+      "legal_starts": 143656
+    },
+    "source_index=10": {
+      "episodes": 528,
+      "frames": 347475,
+      "legal_starts": 321603
+    },
+    "task=2x5|profile=basic": {
+      "episodes": 128,
+      "frames": 54124,
+      "legal_starts": 47852
+    },
+    "task=2x5|profile=basic|source_index=10": {
+      "episodes": 128,
+      "frames": 54124,
+      "legal_starts": 47852
+    },
+    "task=2x5|profile=medium": {
+      "episodes": 128,
+      "frames": 54155,
+      "legal_starts": 47883
+    },
+    "task=2x5|profile=medium|source_index=10": {
+      "episodes": 100,
+      "frames": 42303,
+      "legal_starts": 37403
+    },
+    "source_index=9": {
+      "episodes": 210,
+      "frames": 189422,
+      "legal_starts": 179132
+    },
+    "task=2x5|profile=medium|source_index=9": {
+      "episodes": 23,
+      "frames": 9732,
+      "legal_starts": 8605
+    },
+    "source_index=2": {
+      "episodes": 6,
+      "frames": 2555,
+      "legal_starts": 2261
+    },
+    "task=2x5|profile=medium|source_index=2": {
+      "episodes": 3,
+      "frames": 1279,
+      "legal_starts": 1132
+    },
+    "source_index=4": {
+      "episodes": 2,
+      "frames": 841,
+      "legal_starts": 743
+    },
+    "task=2x5|profile=medium|source_index=4": {
+      "episodes": 2,
+      "frames": 841,
+      "legal_starts": 743
+    },
+    "task=2x5|profile=advanced": {
+      "episodes": 128,
+      "frames": 54193,
+      "legal_starts": 47921
+    },
+    "task=2x5|profile=advanced|source_index=10": {
+      "episodes": 100,
+      "frames": 42354,
+      "legal_starts": 37454
+    },
+    "task=2x5|profile=advanced|source_index=9": {
+      "episodes": 24,
+      "frames": 10142,
+      "legal_starts": 8966
+    },
+    "task=2x5|profile=advanced|source_index=2": {
+      "episodes": 3,
+      "frames": 1276,
+      "legal_starts": 1129
+    },
+    "source_index=5": {
+      "episodes": 1,
+      "frames": 421,
+      "legal_starts": 372
+    },
+    "task=2x5|profile=advanced|source_index=5": {
+      "episodes": 1,
+      "frames": 421,
+      "legal_starts": 372
+    },
+    "task=2x10": {
+      "episodes": 384,
+      "frames": 400912,
+      "legal_starts": 382096
+    },
+    "task=2x10|profile=basic": {
+      "episodes": 128,
+      "frames": 134129,
+      "legal_starts": 127857
+    },
+    "task=2x10|profile=basic|source_index=10": {
+      "episodes": 100,
+      "frames": 104242,
+      "legal_starts": 99342
+    },
+    "source_index=0": {
+      "episodes": 19,
+      "frames": 20536,
+      "legal_starts": 19605
+    },
+    "task=2x10|profile=basic|source_index=0": {
+      "episodes": 19,
+      "frames": 20536,
+      "legal_starts": 19605
+    },
+    "task=2x10|profile=basic|source_index=9": {
+      "episodes": 9,
+      "frames": 9351,
+      "legal_starts": 8910
+    },
+    "task=2x10|profile=medium": {
+      "episodes": 128,
+      "frames": 133492,
+      "legal_starts": 127220
+    },
+    "task=2x10|profile=medium|source_index=10": {
+      "episodes": 50,
+      "frames": 52243,
+      "legal_starts": 49793
+    },
+    "task=2x10|profile=medium|source_index=9": {
+      "episodes": 78,
+      "frames": 81249,
+      "legal_starts": 77427
+    },
+    "task=2x10|profile=advanced": {
+      "episodes": 128,
+      "frames": 133291,
+      "legal_starts": 127019
+    },
+    "task=2x10|profile=advanced|source_index=10": {
+      "episodes": 50,
+      "frames": 52209,
+      "legal_starts": 49759
+    },
+    "task=2x10|profile=advanced|source_index=9": {
+      "episodes": 76,
+      "frames": 78948,
+      "legal_starts": 75224
+    },
+    "source_index=8": {
+      "episodes": 2,
+      "frames": 2134,
+      "legal_starts": 2036
+    },
+    "task=2x10|profile=advanced|source_index=8": {
+      "episodes": 2,
+      "frames": 2134,
+      "legal_starts": 2036
+    }
+  }
+}

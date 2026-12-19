@@ -1,0 +1,60 @@
+{
+  "root": "/data/PROJECT/runs/agent_loop/recovery/20261219_002245/quarantine_20261219_011506_109074",
+  "old_count": 940,
+  "offsets": [
+    1775556,
+    1776071,
+    1776585,
+    1777005,
+    1777415,
+    1778341
+  ],
+  "samples": 640,
+  "corrections": 107,
+  "old": 533,
+  "by_branch": {
+    "2x10_medium_84190000_near": 18,
+    "2x5_advanced_84190001_near": 18,
+    "2x10_advanced_84190002_far": 18,
+    "2x10_medium_84190000_far": 18,
+    "2x5_advanced_84190001_far": 18,
+    "2x10_advanced_84190002_near": 17
+  },
+  "seconds": 283.7905182710383,
+  "approval": false,
+  "training": false,
+  "actual_batches": 40,
+  "shapes": {
+    "action": [
+      16,
+      50,
+      8
+    ],
+    "observation.state": [
+      16,
+      1,
+      8
+    ],
+    "observation.images.front": [
+      16,
+      3,
+      256,
+      256
+    ],
+    "observation.images.left_wrist": [
+      16,
+      3,
+      256,
+      256
+    ],
+    "observation.images.right_wrist": [
+      16,
+      3,
+      256,
+      256
+    ]
+  },
+  "repeat": 0,
+  "padding": false,
+  "all_indices_equal_to_local_plan": true
+}

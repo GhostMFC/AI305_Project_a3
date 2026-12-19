@@ -1,0 +1,19 @@
+{
+  "idempotent": [
+    {
+      "request_id": "20261219_145000_000001",
+      "unchanged": true,
+      "seq": 3
+    },
+    {
+      "request_id": "20261219_145000_000002",
+      "unchanged": true,
+      "seq": 3
+    }
+  ],
+  "formal_seed_rejected": true,
+  "unauthorized_archive_rejected": true,
+  "disabled_collect_no_process": true,
+  "trained": false,
+  "official_evaluation": false
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A3 camera and robot arm">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0d2b27"/>
+  <path d="M13 45h17m-11-4 5-13 12 4 7-11" fill="none" stroke="#9de6b9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="24" cy="28" r="3" fill="#f1d57a"/><circle cx="36" cy="32" r="3" fill="#f1d57a"/>
+  <rect x="38" y="13" width="14" height="10" rx="2" fill="none" stroke="#9de6b9" stroke-width="2.5"/>
+  <circle cx="45" cy="18" r="2.5" fill="#f1d57a"/>
+  <path d="M40 49h11m-11 4h11" stroke="#9de6b9" stroke-width="2" stroke-linecap="round"/>
+</svg>

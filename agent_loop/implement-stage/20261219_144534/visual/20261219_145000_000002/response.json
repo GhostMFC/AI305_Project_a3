@@ -1,0 +1,13 @@
+{
+  "protocol": "recovery-subagent/v1",
+  "request_id": "20261219_145000_000002",
+  "status": "ok",
+  "case_id": "dev_parent_2x5_basic_seed22003",
+  "provider": "yundou-gpt",
+  "model": "gpt-6.3-astra",
+  "agent": "visual-22003",
+  "failure_phase": "unknown",
+  "elapsed_seconds": 178.72,
+  "elapsed_basis": "宿主账本派发预登记至主干记录两份完成通知后的观察时刻，含传递和等待；不是模型推理计时",
+  "raw_response": "{\"case_id\":\"dev_parent_2x5_basic_seed22003\",\"request_id\":\"20261219_145000_000002\",\"provider\":\"yundou-gpt\",\"model\":\"gpt-6.3-astra\",\"assessment\":\"insufficient_evidence\",\"failure_phase\":\"unknown\",\"viewed_steps\":[0,1800,2000,2090,2166,2167,2200,2250,2300,2301,2400,2800],\"evidence_steps\":[2090,2166,2167,2200,2250,2300,2301,2400,2800],\"first_error_step\":null,\"first_visible_step\":null,\"consequence_step\":null,\"near_step\":null,\"far_step\":null,\"explanation\":\"2090步夹爪位于供料盘边缘，2166至2167步可见夹持一组金色物件到达目标盒，2200至2250步可见该组留在盒内。2300至2301步夹爪再次进入供料盘，2301步腕视图显示物件偏向夹爪一侧；2400步夹爪已移向两盒之间，腕视图中两指间未见物件。2800步目标盒仍有明显空位，供料盘内部分物件已倾斜错位。缺少2301至2400步之间的连续观测，无法区分未夹住与提起后滑落，也无法定位供料盘错位的起因或确认最终后果，故不能建立完整可信的错误时间链。\"}"
+}

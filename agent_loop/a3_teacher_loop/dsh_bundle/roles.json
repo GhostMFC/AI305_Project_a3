@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "entrypoint": "a3_teacher.role_access:RoleAccess",
+  "preview_only": true,
+  "fallback": null,
+  "manager": {"provider": "yundou-gpt", "model": "gpt-6-astra"},
+  "teacher": {"provider": "yundou-gpt", "model": "gpt-6.3-astra"},
+  "required_host_bindings": ["session_id", "case_id", "experiment_root", "node_id", "contract_id", "archive", "evidence_files", "memory_files", "proposal_root", "teleop_pair_ids"],
+  "live_model_acceptance": "not_run",
+  "gpu_acceptance": "not_run",
+  "dsh_role_launch": "requires_host_integration"
+}

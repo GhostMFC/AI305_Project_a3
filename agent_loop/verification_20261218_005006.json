@@ -1,0 +1,2603 @@
+{
+  "status": "verified",
+  "checked_at": "2026-12-18T11:11:00.797386+08:00",
+  "models": {
+    "parent": "/data/PROJECT/runs/independent/20261217_143623/train/checkpoints/038486/pretrained_model",
+    "midpoint": "/data/PROJECT/runs/independent/20261218_005006/train/checkpoints/021846/pretrained_model",
+    "final": "/data/PROJECT/runs/independent/20261218_005006/train/checkpoints/043691/pretrained_model"
+  },
+  "processor_evidence": {
+    "statistics": {
+      "parent": {
+        "action": {
+          "mean": [
+            1.4467790126800537,
+            1.156444787979126,
+            -0.9296667575836182,
+            -0.9727206826210022,
+            -0.6370468139648438,
+            0.3778739869594574,
+            -1.1199755668640137,
+            0.38935792446136475
+          ],
+          "std": [
+            0.09180305898189545,
+            0.1605042666196823,
+            0.15023726224899292,
+            0.15393319725990295,
+            0.16784925758838654,
+            0.18911297619342804,
+            0.13325949013233185,
+            0.1706494390964508
+          ]
+        },
+        "observation.state": {
+          "mean": [
+            1.4453325271606445,
+            1.1543145179748535,
+            -0.9299626350402832,
+            -0.9744597673416138,
+            -0.6361777782440186,
+            0.37728437781333923,
+            -1.1215534210205078,
+            0.4044439494609833
+          ],
+          "std": [
+            0.0912051796913147,
+            0.15935118496418,
+            0.15034498274326324,
+            0.15201449394226074,
+            0.1683707982301712,
+            0.1885504275560379,
+            0.13534824550151825,
+            0.16455338895320892
+          ]
+        }
+      },
+      "midpoint": {
+        "action": {
+          "mean": [
+            1.4467790126800537,
+            1.156444787979126,
+            -0.9296667575836182,
+            -0.9727206826210022,
+            -0.6370468139648438,
+            0.3778739869594574,
+            -1.1199755668640137,
+            0.38935792446136475
+          ],
+          "std": [
+            0.09180305898189545,
+            0.1605042666196823,
+            0.15023726224899292,
+            0.15393319725990295,
+            0.16784925758838654,
+            0.18911297619342804,
+            0.13325949013233185,
+            0.1706494390964508
+          ]
+        },
+        "observation.state": {
+          "mean": [
+            1.4453325271606445,
+            1.1543145179748535,
+            -0.9299626350402832,
+            -0.9744597673416138,
+            -0.6361777782440186,
+            0.37728437781333923,
+            -1.1215534210205078,
+            0.4044439494609833
+          ],
+          "std": [
+            0.0912051796913147,
+            0.15935118496418,
+            0.15034498274326324,
+            0.15201449394226074,
+            0.1683707982301712,
+            0.1885504275560379,
+            0.13534824550151825,
+            0.16455338895320892
+          ]
+        }
+      },
+      "final": {
+        "action": {
+          "mean": [
+            1.4467790126800537,
+            1.156444787979126,
+            -0.9296667575836182,
+            -0.9727206826210022,
+            -0.6370468139648438,
+            0.3778739869594574,
+            -1.1199755668640137,
+            0.38935792446136475
+          ],
+          "std": [
+            0.09180305898189545,
+            0.1605042666196823,
+            0.15023726224899292,
+            0.15393319725990295,
+            0.16784925758838654,
+            0.18911297619342804,
+            0.13325949013233185,
+            0.1706494390964508
+          ]
+        },
+        "observation.state": {
+          "mean": [
+            1.4453325271606445,
+            1.1543145179748535,
+            -0.9299626350402832,
+            -0.9744597673416138,
+            -0.6361777782440186,
+            0.37728437781333923,
+            -1.1215534210205078,
+            0.4044439494609833
+          ],
+          "std": [
+            0.0912051796913147,
+            0.15935118496418,
+            0.15034498274326324,
+            0.15201449394226074,
+            0.1683707982301712,
+            0.1885504275560379,
+            0.13534824550151825,
+            0.16455338895320892
+          ]
+        }
+      }
+    },
+    "statistics_equal": true,
+    "configs": {
+      "parent": {
+        "policy_preprocessor.json": {
+          "name": "policy_preprocessor",
+          "steps": [
+            {
+              "registry_name": "rename_observations_processor",
+              "config": {
+                "rename_map": {}
+              }
+            },
+            {
+              "registry_name": "to_batch_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "smolvla_new_line_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "tokenizer_processor",
+              "config": {
+                "max_length": 128,
+                "task_key": "task",
+                "padding_side": "right",
+                "padding": "max_length",
+                "truncation": true,
+                "tokenizer_name": "/data/PROJECT/checkpoints/SmolVLA-A3-2x5-plus40k-fp32-20261213_1703/pretrained_model/tokenizer"
+              }
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cuda",
+                "float_dtype": null
+              }
+            },
+            {
+              "registry_name": "normalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "observation.images.front": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.left_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.right_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.state": {
+                    "type": "STATE",
+                    "shape": [
+                      8
+                    ]
+                  },
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+            }
+          ]
+        },
+        "policy_postprocessor.json": {
+          "name": "policy_postprocessor",
+          "steps": [
+            {
+              "registry_name": "unnormalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cpu",
+                "float_dtype": null
+              }
+            }
+          ]
+        }
+      },
+      "midpoint": {
+        "policy_preprocessor.json": {
+          "name": "policy_preprocessor",
+          "steps": [
+            {
+              "registry_name": "rename_observations_processor",
+              "config": {
+                "rename_map": {}
+              }
+            },
+            {
+              "registry_name": "to_batch_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "smolvla_new_line_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "tokenizer_processor",
+              "config": {
+                "max_length": 128,
+                "task_key": "task",
+                "padding_side": "right",
+                "padding": "max_length",
+                "truncation": true,
+                "tokenizer_name": "/data/PROJECT/checkpoints/SmolVLA-A3-2x5-plus40k-fp32-20261213_1703/pretrained_model/tokenizer"
+              }
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cuda",
+                "float_dtype": null
+              }
+            },
+            {
+              "registry_name": "normalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "observation.images.front": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.left_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.right_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.state": {
+                    "type": "STATE",
+                    "shape": [
+                      8
+                    ]
+                  },
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+            }
+          ]
+        },
+        "policy_postprocessor.json": {
+          "name": "policy_postprocessor",
+          "steps": [
+            {
+              "registry_name": "unnormalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cpu",
+                "float_dtype": null
+              }
+            }
+          ]
+        }
+      },
+      "final": {
+        "policy_preprocessor.json": {
+          "name": "policy_preprocessor",
+          "steps": [
+            {
+              "registry_name": "rename_observations_processor",
+              "config": {
+                "rename_map": {}
+              }
+            },
+            {
+              "registry_name": "to_batch_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "smolvla_new_line_processor",
+              "config": {}
+            },
+            {
+              "registry_name": "tokenizer_processor",
+              "config": {
+                "max_length": 128,
+                "task_key": "task",
+                "padding_side": "right",
+                "padding": "max_length",
+                "truncation": true,
+                "tokenizer_name": "/data/PROJECT/checkpoints/SmolVLA-A3-2x5-plus40k-fp32-20261213_1703/pretrained_model/tokenizer"
+              }
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cuda",
+                "float_dtype": null
+              }
+            },
+            {
+              "registry_name": "normalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "observation.images.front": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.left_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.images.right_wrist": {
+                    "type": "VISUAL",
+                    "shape": [
+                      3,
+                      256,
+                      256
+                    ]
+                  },
+                  "observation.state": {
+                    "type": "STATE",
+                    "shape": [
+                      8
+                    ]
+                  },
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+            }
+          ]
+        },
+        "policy_postprocessor.json": {
+          "name": "policy_postprocessor",
+          "steps": [
+            {
+              "registry_name": "unnormalizer_processor",
+              "config": {
+                "eps": 1e-08,
+                "features": {
+                  "action": {
+                    "type": "ACTION",
+                    "shape": [
+                      8
+                    ]
+                  }
+                },
+                "norm_map": {
+                  "VISUAL": "IDENTITY",
+                  "STATE": "MEAN_STD",
+                  "ACTION": "MEAN_STD"
+                }
+              },
+              "state_file": "policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+            },
+            {
+              "registry_name": "device_processor",
+              "config": {
+                "device": "cpu",
+                "float_dtype": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    "configs_equal": true
+  },
+  "by_profile": {
+    "parent": {
+      "2x5": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.5,
+          "successes": 10,
+          "mean_cookies": 6.9,
+          "mean_fraction": 0.6900000000000001,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.3,
+          "successes": 3,
+          "mean_cookies": 5.8,
+          "mean_fraction": 0.58,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 2.0,
+          "mean_fraction": 0.2,
+          "safety_terminations": 0
+        }
+      },
+      "2x10": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.1,
+          "successes": 2,
+          "mean_cookies": 10.65,
+          "mean_fraction": 0.5325,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.2,
+          "successes": 2,
+          "mean_cookies": 9.5,
+          "mean_fraction": 0.475,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 4.1,
+          "mean_fraction": 0.205,
+          "safety_terminations": 0
+        }
+      }
+    },
+    "midpoint": {
+      "2x5": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.45,
+          "successes": 9,
+          "mean_cookies": 6.9,
+          "mean_fraction": 0.6900000000000001,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.5,
+          "successes": 5,
+          "mean_cookies": 7.0,
+          "mean_fraction": 0.7,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 2.3,
+          "mean_fraction": 0.22999999999999998,
+          "safety_terminations": 0
+        }
+      },
+      "2x10": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.05,
+          "successes": 1,
+          "mean_cookies": 8.2,
+          "mean_fraction": 0.41,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 6.4,
+          "mean_fraction": 0.32,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 2.4,
+          "mean_fraction": 0.12,
+          "safety_terminations": 0
+        }
+      }
+    },
+    "final": {
+      "2x5": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.7,
+          "successes": 14,
+          "mean_cookies": 7.5,
+          "mean_fraction": 0.75,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.5,
+          "successes": 5,
+          "mean_cookies": 7.5,
+          "mean_fraction": 0.75,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.1,
+          "successes": 1,
+          "mean_cookies": 3.8,
+          "mean_fraction": 0.38,
+          "safety_terminations": 0
+        }
+      },
+      "2x10": {
+        "basic": {
+          "episodes": 20,
+          "success_rate": 0.35,
+          "successes": 7,
+          "mean_cookies": 13.15,
+          "mean_fraction": 0.6575,
+          "safety_terminations": 0
+        },
+        "medium": {
+          "episodes": 10,
+          "success_rate": 0.3,
+          "successes": 3,
+          "mean_cookies": 12.2,
+          "mean_fraction": 0.61,
+          "safety_terminations": 0
+        },
+        "advanced": {
+          "episodes": 10,
+          "success_rate": 0.0,
+          "successes": 0,
+          "mean_cookies": 3.0,
+          "mean_fraction": 0.15,
+          "safety_terminations": 0
+        }
+      }
+    }
+  },
+  "summary": {
+    "parent": {
+      "2x5": {
+        "episodes": 40,
+        "success_rate": 0.325,
+        "successes": 13,
+        "mean_cookies": 5.4,
+        "mean_fraction": 0.54,
+        "safety_terminations": 0
+      },
+      "2x10": {
+        "episodes": 40,
+        "success_rate": 0.1,
+        "successes": 4,
+        "mean_cookies": 8.725,
+        "mean_fraction": 0.43624999999999997,
+        "safety_terminations": 0
+      }
+    },
+    "midpoint": {
+      "2x5": {
+        "episodes": 40,
+        "success_rate": 0.35,
+        "successes": 14,
+        "mean_cookies": 5.775,
+        "mean_fraction": 0.5775,
+        "safety_terminations": 0
+      },
+      "2x10": {
+        "episodes": 40,
+        "success_rate": 0.025,
+        "successes": 1,
+        "mean_cookies": 6.3,
+        "mean_fraction": 0.315,
+        "safety_terminations": 0
+      }
+    },
+    "final": {
+      "2x5": {
+        "episodes": 40,
+        "success_rate": 0.5,
+        "successes": 20,
+        "mean_cookies": 6.575,
+        "mean_fraction": 0.6575,
+        "safety_terminations": 0
+      },
+      "2x10": {
+        "episodes": 40,
+        "success_rate": 0.25,
+        "successes": 10,
+        "mean_cookies": 10.375,
+        "mean_fraction": 0.51875,
+        "safety_terminations": 0
+      }
+    }
+  },
+  "paired": {
+    "parent_to_midpoint": {
+      "2x5": {
+        "pairs": 40,
+        "improved": 14,
+        "regressed": 11,
+        "tied": 15,
+        "mean_cookie_change": 0.375,
+        "mean_fraction_change": 0.0375,
+        "success_gained": 7,
+        "success_lost": 6,
+        "success_rate_change": 0.025,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 7,
+            "regressed": 6,
+            "tied": 7,
+            "mean_cookie_change": 0.0,
+            "mean_fraction_change": 0.0,
+            "success_gained": 4,
+            "success_lost": 5,
+            "success_rate_change": -0.05,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 4,
+            "regressed": 2,
+            "tied": 4,
+            "mean_cookie_change": 1.2,
+            "mean_fraction_change": 0.12,
+            "success_gained": 3,
+            "success_lost": 1,
+            "success_rate_change": 0.2,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 3,
+            "regressed": 3,
+            "tied": 4,
+            "mean_cookie_change": 0.3,
+            "mean_fraction_change": 0.03,
+            "success_gained": 0,
+            "success_lost": 0,
+            "success_rate_change": 0.0,
+            "safety_change": 0
+          }
+        }
+      },
+      "2x10": {
+        "pairs": 40,
+        "improved": 10,
+        "regressed": 22,
+        "tied": 8,
+        "mean_cookie_change": -2.425,
+        "mean_fraction_change": -0.12125,
+        "success_gained": 1,
+        "success_lost": 4,
+        "success_rate_change": -0.075,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 6,
+            "regressed": 12,
+            "tied": 2,
+            "mean_cookie_change": -2.45,
+            "mean_fraction_change": -0.12250000000000001,
+            "success_gained": 1,
+            "success_lost": 2,
+            "success_rate_change": -0.05,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 3,
+            "regressed": 6,
+            "tied": 1,
+            "mean_cookie_change": -3.1,
+            "mean_fraction_change": -0.155,
+            "success_gained": 0,
+            "success_lost": 2,
+            "success_rate_change": -0.2,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 1,
+            "regressed": 4,
+            "tied": 5,
+            "mean_cookie_change": -1.7,
+            "mean_fraction_change": -0.08499999999999999,
+            "success_gained": 0,
+            "success_lost": 0,
+            "success_rate_change": 0.0,
+            "safety_change": 0
+          }
+        }
+      }
+    },
+    "parent_to_final": {
+      "2x5": {
+        "pairs": 40,
+        "improved": 15,
+        "regressed": 8,
+        "tied": 17,
+        "mean_cookie_change": 1.175,
+        "mean_fraction_change": 0.11750000000000001,
+        "success_gained": 9,
+        "success_lost": 2,
+        "success_rate_change": 0.175,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 6,
+            "regressed": 6,
+            "tied": 8,
+            "mean_cookie_change": 0.6,
+            "mean_fraction_change": 0.06,
+            "success_gained": 6,
+            "success_lost": 2,
+            "success_rate_change": 0.2,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 4,
+            "regressed": 0,
+            "tied": 6,
+            "mean_cookie_change": 1.7,
+            "mean_fraction_change": 0.16999999999999998,
+            "success_gained": 2,
+            "success_lost": 0,
+            "success_rate_change": 0.2,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 5,
+            "regressed": 2,
+            "tied": 3,
+            "mean_cookie_change": 1.8,
+            "mean_fraction_change": 0.18,
+            "success_gained": 1,
+            "success_lost": 0,
+            "success_rate_change": 0.1,
+            "safety_change": 0
+          }
+        }
+      },
+      "2x10": {
+        "pairs": 40,
+        "improved": 15,
+        "regressed": 15,
+        "tied": 10,
+        "mean_cookie_change": 1.65,
+        "mean_fraction_change": 0.08249999999999999,
+        "success_gained": 9,
+        "success_lost": 3,
+        "success_rate_change": 0.15,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 9,
+            "regressed": 5,
+            "tied": 6,
+            "mean_cookie_change": 2.5,
+            "mean_fraction_change": 0.125,
+            "success_gained": 6,
+            "success_lost": 1,
+            "success_rate_change": 0.25,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 4,
+            "regressed": 5,
+            "tied": 1,
+            "mean_cookie_change": 2.7,
+            "mean_fraction_change": 0.135,
+            "success_gained": 3,
+            "success_lost": 2,
+            "success_rate_change": 0.1,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 2,
+            "regressed": 5,
+            "tied": 3,
+            "mean_cookie_change": -1.1,
+            "mean_fraction_change": -0.05500000000000001,
+            "success_gained": 0,
+            "success_lost": 0,
+            "success_rate_change": 0.0,
+            "safety_change": 0
+          }
+        }
+      }
+    },
+    "midpoint_to_final": {
+      "2x5": {
+        "pairs": 40,
+        "improved": 15,
+        "regressed": 10,
+        "tied": 15,
+        "mean_cookie_change": 0.8,
+        "mean_fraction_change": 0.08,
+        "success_gained": 11,
+        "success_lost": 5,
+        "success_rate_change": 0.15,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 8,
+            "regressed": 6,
+            "tied": 6,
+            "mean_cookie_change": 0.6,
+            "mean_fraction_change": 0.06,
+            "success_gained": 8,
+            "success_lost": 3,
+            "success_rate_change": 0.25,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 3,
+            "regressed": 3,
+            "tied": 4,
+            "mean_cookie_change": 0.5,
+            "mean_fraction_change": 0.05,
+            "success_gained": 2,
+            "success_lost": 2,
+            "success_rate_change": 0.0,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 4,
+            "regressed": 1,
+            "tied": 5,
+            "mean_cookie_change": 1.5,
+            "mean_fraction_change": 0.15,
+            "success_gained": 1,
+            "success_lost": 0,
+            "success_rate_change": 0.1,
+            "safety_change": 0
+          }
+        }
+      },
+      "2x10": {
+        "pairs": 40,
+        "improved": 23,
+        "regressed": 14,
+        "tied": 3,
+        "mean_cookie_change": 4.075,
+        "mean_fraction_change": 0.20375000000000001,
+        "success_gained": 10,
+        "success_lost": 1,
+        "success_rate_change": 0.225,
+        "safety_change": 0,
+        "by_profile": {
+          "basic": {
+            "pairs": 20,
+            "improved": 14,
+            "regressed": 6,
+            "tied": 0,
+            "mean_cookie_change": 4.95,
+            "mean_fraction_change": 0.2475,
+            "success_gained": 7,
+            "success_lost": 1,
+            "success_rate_change": 0.3,
+            "safety_change": 0
+          },
+          "medium": {
+            "pairs": 10,
+            "improved": 6,
+            "regressed": 4,
+            "tied": 0,
+            "mean_cookie_change": 5.8,
+            "mean_fraction_change": 0.29,
+            "success_gained": 3,
+            "success_lost": 0,
+            "success_rate_change": 0.3,
+            "safety_change": 0
+          },
+          "advanced": {
+            "pairs": 10,
+            "improved": 3,
+            "regressed": 4,
+            "tied": 3,
+            "mean_cookie_change": 0.6,
+            "mean_fraction_change": 0.03,
+            "success_gained": 0,
+            "success_lost": 0,
+            "success_rate_change": 0.0,
+            "safety_change": 0
+          }
+        }
+      }
+    }
+  },
+  "offline": {
+    "parent": {
+      "output": "/data/PROJECT/runs/independent/20261218_005006/offline_parent_20261218_053424_649732.jsonl",
+      "summary": {
+        "kind": "offline_development_metrics",
+        "sample_count": 80,
+        "episode_count": 10,
+        "metric_scope": "teacher_forced_episode_macro",
+        "grip_delta": 0.05,
+        "grip_window": 10,
+        "metrics": {
+          "all": {
+            "arm_all": {
+              "mae": 0.03130145148347739,
+              "rmse": 0.07355676453358381,
+              "episode_count": 10,
+              "scalar_count": 28000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.0651241734425421,
+              "rmse": 0.11360180478802816,
+              "episode_count": 10,
+              "scalar_count": 4000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.028043887212872504,
+              "rmse": 0.06897611982231126,
+              "episode_count": 10,
+              "scalar_count": 16000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.03564487051095057,
+              "rmse": 0.07925352323940497,
+              "episode_count": 10,
+              "scalar_count": 12000,
+              "unit": "rad"
+            }
+          },
+          "first": {
+            "arm_all": {
+              "mae": 0.009666267576228295,
+              "rmse": 0.017590773791460845,
+              "episode_count": 10,
+              "scalar_count": 560,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.03376943151670275,
+              "rmse": 0.06472282136568443,
+              "episode_count": 10,
+              "scalar_count": 80,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.00908156018704176,
+              "rmse": 0.016824736051966577,
+              "episode_count": 10,
+              "scalar_count": 320,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.010445877428477008,
+              "rmse": 0.01856304828777721,
+              "episode_count": 10,
+              "scalar_count": 240,
+              "unit": "rad"
+            }
+          },
+          "steps_11_25": {
+            "arm_all": {
+              "mae": 0.030773116358392315,
+              "rmse": 0.06833408733469022,
+              "episode_count": 10,
+              "scalar_count": 8400,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.06037896644343467,
+              "rmse": 0.10763821866943282,
+              "episode_count": 10,
+              "scalar_count": 1200,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.026875948049128056,
+              "rmse": 0.06406993155759273,
+              "episode_count": 10,
+              "scalar_count": 4800,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.035969340770744665,
+              "rmse": 0.07363651250993414,
+              "episode_count": 10,
+              "scalar_count": 3600,
+              "unit": "rad"
+            }
+          },
+          "steps_1_10": {
+            "arm_all": {
+              "mae": 0.021287885980481015,
+              "rmse": 0.045385964996155936,
+              "episode_count": 10,
+              "scalar_count": 5600,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.05434030093732872,
+              "rmse": 0.1089953650838978,
+              "episode_count": 10,
+              "scalar_count": 800,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.019541078619658946,
+              "rmse": 0.044458752019599805,
+              "episode_count": 10,
+              "scalar_count": 3200,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.023616962461577108,
+              "rmse": 0.046593555369331824,
+              "episode_count": 10,
+              "scalar_count": 2400,
+              "unit": "rad"
+            }
+          },
+          "steps_26_50": {
+            "arm_all": {
+              "mae": 0.03562387875972698,
+              "rmse": 0.08482636615302057,
+              "episode_count": 10,
+              "scalar_count": 14000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.07228484664409188,
+              "rmse": 0.11877353487746548,
+              "episode_count": 10,
+              "scalar_count": 2000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.032145774148404596,
+              "rmse": 0.07913156311580612,
+              "episode_count": 10,
+              "scalar_count": 8000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.040261351574823495,
+              "rmse": 0.09187195734368792,
+              "episode_count": 10,
+              "scalar_count": 6000,
+              "unit": "rad"
+            }
+          },
+          "transition_window": {
+            "gripper": {
+              "mae": 0.07879719770705804,
+              "rmse": 0.13854018777439292,
+              "episode_count": 10,
+              "scalar_count": 424,
+              "unit": "gripper_command"
+            }
+          }
+        }
+      },
+      "by_task": {
+        "2x5": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.009198123011205877,
+                "rmse": 0.016884471444935604,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.01055589458346367,
+                "rmse": 0.03284821288510381,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.008457241840660571,
+                "rmse": 0.015021338954168264,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.010185964571932951,
+                "rmse": 0.019087824530486,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.004155033853437219,
+                "rmse": 0.008186633740887787,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.009740936756134033,
+                "rmse": 0.02526323362802532,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.004038531705737114,
+                "rmse": 0.008273244072741113,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.004310370050370693,
+                "rmse": 0.008069707431778693,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.00812388434651352,
+                "rmse": 0.016516170623554965,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.011583324670791626,
+                "rmse": 0.0377019450660578,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.007255722930034002,
+                "rmse": 0.014509595762357547,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.009281432901819547,
+                "rmse": 0.018862429745542364,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.010007628239691257,
+                "rmse": 0.021989545707572902,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.013694401532411577,
+                "rmse": 0.043757633660754754,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.00829461708664894,
+                "rmse": 0.01809909125261303,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.012291643110414346,
+                "rmse": 0.02629621282172531,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.00951886411862714,
+                "rmse": 0.014597409651704935,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.008684033751487732,
+                "rmse": 0.023221885819120044,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.009243203088641166,
+                "rmse": 0.013925996724530923,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.009886412158608438,
+                "rmse": 0.01544729793730104,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.03955444230999418,
+                "rmse": 0.07483183378812525,
+                "episode_count": 5,
+                "scalar_count": 290,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        },
+        "2x10": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.0534047799557489,
+                "rmse": 0.10264555441578238,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.11969245230162051,
+                "rmse": 0.15726326657058035,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.04763053258508444,
+                "rmse": 0.09638345079684413,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.061103776449968186,
+                "rmse": 0.11044408923256682,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.015177501299019371,
+                "rmse": 0.02349148086343748,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.05779792627727147,
+                "rmse": 0.08797645274574557,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.014124588668346405,
+                "rmse": 0.02230912187759845,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.016581384806583326,
+                "rmse": 0.02498105973401034,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.053422348370271114,
+                "rmse": 0.09521717855336695,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.10917460821607772,
+                "rmse": 0.14748062779529125,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.04649617316822211,
+                "rmse": 0.08943927487632158,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.06265724863966979,
+                "rmse": 0.10241523662690943,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.03256814372127077,
+                "rmse": 0.060301173428376556,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.09498620034224586,
+                "rmse": 0.14780138265914675,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.030787540152668953,
+                "rmse": 0.060212823867595903,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.034942281812739874,
+                "rmse": 0.060418771877161735,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.06172889340082682,
+                "rmse": 0.119071156964703,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.13588565953669604,
+                "rmse": 0.1663581954506022,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.05504834520816802,
+                "rmse": 0.11103907050011706,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.07063629099103855,
+                "rmse": 0.1290050157116268,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.1180399531041219,
+                "rmse": 0.18107170930058206,
+                "episode_count": 5,
+                "scalar_count": 134,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "midpoint": {
+      "output": "/data/PROJECT/runs/independent/20261218_005006/offline_midpoint_20261218_053517_880557.jsonl",
+      "summary": {
+        "kind": "offline_development_metrics",
+        "sample_count": 80,
+        "episode_count": 10,
+        "metric_scope": "teacher_forced_episode_macro",
+        "grip_delta": 0.05,
+        "grip_window": 10,
+        "metrics": {
+          "all": {
+            "arm_all": {
+              "mae": 0.033949611629161935,
+              "rmse": 0.07792092078880197,
+              "episode_count": 10,
+              "scalar_count": 28000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.06964682431396796,
+              "rmse": 0.12011966312533706,
+              "episode_count": 10,
+              "scalar_count": 4000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.030478790815919636,
+              "rmse": 0.07325785304957527,
+              "episode_count": 10,
+              "scalar_count": 16000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.038577372713485,
+              "rmse": 0.08373537114483746,
+              "episode_count": 10,
+              "scalar_count": 12000,
+              "unit": "rad"
+            }
+          },
+          "first": {
+            "arm_all": {
+              "mae": 0.010543005600837724,
+              "rmse": 0.01734960545028243,
+              "episode_count": 10,
+              "scalar_count": 560,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.034285756379540545,
+              "rmse": 0.06671291642734248,
+              "episode_count": 10,
+              "scalar_count": 80,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.010239310003817082,
+              "rmse": 0.01665638257495844,
+              "episode_count": 10,
+              "scalar_count": 320,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.010947933063531916,
+              "rmse": 0.018232949505677647,
+              "episode_count": 10,
+              "scalar_count": 240,
+              "unit": "rad"
+            }
+          },
+          "steps_11_25": {
+            "arm_all": {
+              "mae": 0.033613728910166264,
+              "rmse": 0.07341867162616918,
+              "episode_count": 10,
+              "scalar_count": 8400,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.06744852298269204,
+              "rmse": 0.11740478222951548,
+              "episode_count": 10,
+              "scalar_count": 1200,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.02954441796988249,
+              "rmse": 0.0692663841314031,
+              "episode_count": 10,
+              "scalar_count": 4800,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.03903947683054462,
+              "rmse": 0.07861463290614217,
+              "episode_count": 10,
+              "scalar_count": 3600,
+              "unit": "rad"
+            }
+          },
+          "steps_1_10": {
+            "arm_all": {
+              "mae": 0.023276263296803726,
+              "rmse": 0.04764169139074622,
+              "episode_count": 10,
+              "scalar_count": 5600,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.06230960259694257,
+              "rmse": 0.12197277032862996,
+              "episode_count": 10,
+              "scalar_count": 800,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.021785050351172685,
+              "rmse": 0.046758884862697296,
+              "episode_count": 10,
+              "scalar_count": 3200,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.02526454722431178,
+              "rmse": 0.04879392740763887,
+              "episode_count": 10,
+              "scalar_count": 2400,
+              "unit": "rad"
+            }
+          },
+          "steps_26_50": {
+            "arm_all": {
+              "mae": 0.03842048059350262,
+              "rmse": 0.08944979979692746,
+              "episode_count": 10,
+              "scalar_count": 14000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.07390069379954366,
+              "rmse": 0.12098014103073573,
+              "episode_count": 10,
+              "scalar_count": 2000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.034516910709440705,
+              "rmse": 0.08354740905044084,
+              "episode_count": 10,
+              "scalar_count": 8000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.04362524043891851,
+              "rmse": 0.09676119840412326,
+              "episode_count": 10,
+              "scalar_count": 6000,
+              "unit": "rad"
+            }
+          },
+          "transition_window": {
+            "gripper": {
+              "mae": 0.08874496532033646,
+              "rmse": 0.14940755993768476,
+              "episode_count": 10,
+              "scalar_count": 424,
+              "unit": "gripper_command"
+            }
+          }
+        }
+      },
+      "by_task": {
+        "2x5": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.010729771865265709,
+                "rmse": 0.019239079184814212,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.013393348351120948,
+                "rmse": 0.04391812504115048,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.010042816884815692,
+                "rmse": 0.016940924217902203,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.011645711839199066,
+                "rmse": 0.021931830154139277,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.005509204710168498,
+                "rmse": 0.009366842464576189,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.0101279117166996,
+                "rmse": 0.02594431091355107,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.005796366557478905,
+                "rmse": 0.009569930630048021,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.005126322247087955,
+                "rmse": 0.0090890020581211,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.009356833362863177,
+                "rmse": 0.018698310791527017,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.016902765184640883,
+                "rmse": 0.0543679756458627,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.008616153970360755,
+                "rmse": 0.016343866996918453,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.01034440588619974,
+                "rmse": 0.021439059615134776,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.012082300931215286,
+                "rmse": 0.02636683906559144,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.02001408219337463,
+                "rmse": 0.06251336123310326,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.010430285595357417,
+                "rmse": 0.0218359263059615,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.014284988045692443,
+                "rmse": 0.031407221598532965,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.011012523340327398,
+                "rmse": 0.015887862000938398,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.008639404714107514,
+                "rmse": 0.022823435668159243,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.010743827149271966,
+                "rmse": 0.014932968981749142,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.011370784928401313,
+                "rmse": 0.017078201137576007,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.05780194619301924,
+                "rmse": 0.10739630797915818,
+                "episode_count": 5,
+                "scalar_count": 290,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        },
+        "2x10": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.05716945139305816,
+                "rmse": 0.10850436684885062,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.12590030027681495,
+                "rmse": 0.1640995589011707,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.050914764747023576,
+                "rmse": 0.10220778421191619,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.06550903358777092,
+                "rmse": 0.11637104273665912,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.01557680649150695,
+                "rmse": 0.022677739764023045,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.058443601042381485,
+                "rmse": 0.09070898063424677,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.014682253450155258,
+                "rmse": 0.02152409321441503,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.016769543879975875,
+                "rmse": 0.024130290859014775,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.05787062445746934,
+                "rmse": 0.10213214900434625,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.11799428078074319,
+                "rmse": 0.1568817675986945,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.05047268196940422,
+                "rmse": 0.09658437737473499,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.0677345477748895,
+                "rmse": 0.10909119000521389,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.03447022566239216,
+                "rmse": 0.06200202669938626,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.1046051230005105,
+                "rmse": 0.16076937852284237,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.03313981510698795,
+                "rmse": 0.06241777751223271,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.03624410640293112,
+                "rmse": 0.06144331644031357,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.06582843784667784,
+                "rmse": 0.12549943907627614,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.1391619828849798,
+                "rmse": 0.16956261330828448,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.058289994269609444,
+                "rmse": 0.11720642284223798,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.0758796959494357,
+                "rmse": 0.13577110914737608,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.11968798444765369,
+                "rmse": 0.18196502676479212,
+                "episode_count": 5,
+                "scalar_count": 134,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        }
+      }
+    },
+    "final": {
+      "output": "/data/PROJECT/runs/independent/20261218_005006/offline_final_20261218_053602_067921.jsonl",
+      "summary": {
+        "kind": "offline_development_metrics",
+        "sample_count": 80,
+        "episode_count": 10,
+        "metric_scope": "teacher_forced_episode_macro",
+        "grip_delta": 0.05,
+        "grip_window": 10,
+        "metrics": {
+          "all": {
+            "arm_all": {
+              "mae": 0.03710488670053434,
+              "rmse": 0.08692887252915556,
+              "episode_count": 10,
+              "scalar_count": 28000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.07165967098873807,
+              "rmse": 0.12544205778353157,
+              "episode_count": 10,
+              "scalar_count": 4000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.032971177469938995,
+              "rmse": 0.0814305120547713,
+              "episode_count": 10,
+              "scalar_count": 16000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.042616499007994815,
+              "rmse": 0.09375977989934808,
+              "episode_count": 10,
+              "scalar_count": 12000,
+              "unit": "rad"
+            }
+          },
+          "first": {
+            "arm_all": {
+              "mae": 0.009494695223734848,
+              "rmse": 0.018154111262284705,
+              "episode_count": 10,
+              "scalar_count": 560,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.035267992682929614,
+              "rmse": 0.06825483584370869,
+              "episode_count": 10,
+              "scalar_count": 80,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.0089455533772707,
+              "rmse": 0.01743203171444559,
+              "episode_count": 10,
+              "scalar_count": 320,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.01022688435235371,
+              "rmse": 0.019074410181271133,
+              "episode_count": 10,
+              "scalar_count": 240,
+              "unit": "rad"
+            }
+          },
+          "steps_11_25": {
+            "arm_all": {
+              "mae": 0.037199256639010164,
+              "rmse": 0.08480583268640451,
+              "episode_count": 10,
+              "scalar_count": 8400,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.0724309500681314,
+              "rmse": 0.12932885264423427,
+              "episode_count": 10,
+              "scalar_count": 1200,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.03221362311393022,
+              "rmse": 0.07939437533772897,
+              "episode_count": 10,
+              "scalar_count": 4800,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.04384676800578341,
+              "rmse": 0.09152474612979149,
+              "episode_count": 10,
+              "scalar_count": 3600,
+              "unit": "rad"
+            }
+          },
+          "steps_1_10": {
+            "arm_all": {
+              "mae": 0.02488288148472618,
+              "rmse": 0.05356449718399903,
+              "episode_count": 10,
+              "scalar_count": 5600,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.0675994358259777,
+              "rmse": 0.13280848037134038,
+              "episode_count": 10,
+              "scalar_count": 800,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.022625740226358177,
+              "rmse": 0.05173186327820615,
+              "episode_count": 10,
+              "scalar_count": 3200,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.027892403162550185,
+              "rmse": 0.055914651619178884,
+              "episode_count": 10,
+              "scalar_count": 2400,
+              "unit": "rad"
+            }
+          },
+          "steps_26_50": {
+            "arm_all": {
+              "mae": 0.04193706682377212,
+              "rmse": 0.09823633777971331,
+              "episode_count": 10,
+              "scalar_count": 14000,
+              "unit": "rad"
+            },
+            "gripper": {
+              "mae": 0.07282099760620622,
+              "rmse": 0.11991918721685653,
+              "episode_count": 10,
+              "scalar_count": 2000,
+              "unit": "gripper_command"
+            },
+            "shoulder_elbow": {
+              "mae": 0.03756388498097658,
+              "rmse": 0.09170224759813489,
+              "episode_count": 10,
+              "scalar_count": 8000,
+              "unit": "rad"
+            },
+            "wrist": {
+              "mae": 0.04776797594749951,
+              "rmse": 0.10632565943739584,
+              "episode_count": 10,
+              "scalar_count": 6000,
+              "unit": "rad"
+            }
+          },
+          "transition_window": {
+            "gripper": {
+              "mae": 0.09879040077052768,
+              "rmse": 0.16482651452820266,
+              "episode_count": 10,
+              "scalar_count": 424,
+              "unit": "gripper_command"
+            }
+          }
+        }
+      },
+      "by_task": {
+        "2x5": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.011537850919578757,
+                "rmse": 0.02419320502028809,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.01704554934799671,
+                "rmse": 0.0588449316176948,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.010303253524005412,
+                "rmse": 0.02063181479218689,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.013183980780343213,
+                "rmse": 0.028251790843528503,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.0034906801634601186,
+                "rmse": 0.007593034308750733,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.010151636600494385,
+                "rmse": 0.02643876135189091,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.0033422425389289857,
+                "rmse": 0.007653818947471878,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.003688596996168295,
+                "rmse": 0.007511222984626449,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.010306812464481308,
+                "rmse": 0.024818538769581035,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.02214633673429489,
+                "rmse": 0.07371742218652343,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.00892451969285806,
+                "rmse": 0.020997825069662135,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.012149869493312305,
+                "rmse": 0.029143806866272937,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.014258116744458676,
+                "rmse": 0.03556549273920923,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.02923500552773476,
+                "rmse": 0.08752558795828663,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.011341372020542622,
+                "rmse": 0.028596502209967217,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.01814710970968008,
+                "rmse": 0.04314043023236469,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.011188367662685259,
+                "rmse": 0.017178029828824087,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.009109294444322586,
+                "rmse": 0.02450725474036545,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.010715246424078942,
+                "rmse": 0.016115036245279147,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.011819195980827013,
+                "rmse": 0.018500589079388324,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.08365005445849243,
+                "rmse": 0.1479299271827415,
+                "episode_count": 5,
+                "scalar_count": 290,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        },
+        "2x10": {
+          "kind": "offline_development_metrics",
+          "sample_count": 40,
+          "episode_count": 5,
+          "metric_scope": "teacher_forced_episode_macro",
+          "grip_delta": 0.05,
+          "grip_window": 10,
+          "metrics": {
+            "all": {
+              "arm_all": {
+                "mae": 0.06267192248148994,
+                "rmse": 0.12053193182400529,
+                "episode_count": 5,
+                "scalar_count": 14000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.12627379262947944,
+                "rmse": 0.16735798082207665,
+                "episode_count": 5,
+                "scalar_count": 2000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.05563910141587257,
+                "rmse": 0.11329688788923288,
+                "episode_count": 5,
+                "scalar_count": 8000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.07204901723564641,
+                "rmse": 0.1295516459474055,
+                "episode_count": 5,
+                "scalar_count": 6000,
+                "unit": "rad"
+              }
+            },
+            "first": {
+              "arm_all": {
+                "mae": 0.015498710284009575,
+                "rmse": 0.02452527964026015,
+                "episode_count": 5,
+                "scalar_count": 280,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.060384348765364845,
+                "rmse": 0.09283553807826504,
+                "episode_count": 5,
+                "scalar_count": 40,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.014548864215612411,
+                "rmse": 0.023434387444654793,
+                "episode_count": 5,
+                "scalar_count": 160,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.01676517170853913,
+                "rmse": 0.02590844991121582,
+                "episode_count": 5,
+                "scalar_count": 120,
+                "unit": "rad"
+              }
+            },
+            "steps_11_25": {
+              "arm_all": {
+                "mae": 0.06409170081353902,
+                "rmse": 0.11733754151426422,
+                "episode_count": 5,
+                "scalar_count": 4200,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.1227155634019679,
+                "rmse": 0.16738472426933704,
+                "episode_count": 5,
+                "scalar_count": 600,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.05550272653500239,
+                "rmse": 0.11029970540704195,
+                "episode_count": 5,
+                "scalar_count": 2400,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.07554366651825452,
+                "rmse": 0.1261118425429862,
+                "episode_count": 5,
+                "scalar_count": 1800,
+                "unit": "rad"
+              }
+            },
+            "steps_1_10": {
+              "arm_all": {
+                "mae": 0.03550764622499368,
+                "rmse": 0.06688352893924285,
+                "episode_count": 5,
+                "scalar_count": 2800,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.10596386612422067,
+                "rmse": 0.16617898895361483,
+                "episode_count": 5,
+                "scalar_count": 400,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.03391010843217373,
+                "rmse": 0.06733952344519055,
+                "episode_count": 5,
+                "scalar_count": 1600,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.03763769661542028,
+                "rmse": 0.06627065572902356,
+                "episode_count": 5,
+                "scalar_count": 1200,
+                "unit": "rad"
+              }
+            },
+            "steps_26_50": {
+              "arm_all": {
+                "mae": 0.07268576598485899,
+                "rmse": 0.13786105835927667,
+                "episode_count": 5,
+                "scalar_count": 7000,
+                "unit": "rad"
+              },
+              "gripper": {
+                "mae": 0.13653270076808985,
+                "rmse": 0.1678112552559983,
+                "episode_count": 5,
+                "scalar_count": 1000,
+                "unit": "gripper_command"
+              },
+              "shoulder_elbow": {
+                "mae": 0.06441252353787422,
+                "rmse": 0.12868142848100736,
+                "episode_count": 5,
+                "scalar_count": 4000,
+                "unit": "rad"
+              },
+              "wrist": {
+                "mae": 0.083716755914172,
+                "rmse": 0.14922472956353375,
+                "episode_count": 5,
+                "scalar_count": 3000,
+                "unit": "rad"
+              }
+            },
+            "transition_window": {
+              "gripper": {
+                "mae": 0.11393074708256294,
+                "rmse": 0.18014520928057007,
+                "episode_count": 5,
+                "scalar_count": 134,
+                "unit": "gripper_command"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "above_target_raw_counts": {
+    "parent": [],
+    "midpoint": [],
+    "final": []
+  },
+  "invalid_attempts": {
+    "parent": [],
+    "midpoint": [],
+    "final": []
+  },
+  "screen_reports": 240,
+  "offline_starts": 240,
+  "offline_seconds": 141.14486122131348,
+  "screen_seconds": 20000.528949022293,
+  "evaluation_seconds": 20141.673810243607,
+  "budget_seconds": 70038.34805569402,
+  "queue_wait_counted": false,
+  "training_seconds": 16361.65194430598,
+  "remaining_seconds": 49896.67424545041
+}

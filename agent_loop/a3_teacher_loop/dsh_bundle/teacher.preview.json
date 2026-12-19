@@ -1,0 +1,18 @@
+{
+  "access": {
+    "role": "teacher",
+    "session_id": "cpu-preview-only",
+    "provider": "yundou-gpt",
+    "model": "gpt-6.3-astra",
+    "case_id": "unbound-preview",
+    "experiment_root": "D:/PROJECT/a3_teacher_loop/runs/wp6_preview",
+    "archive": "unbound-preview",
+    "preview_only": true,
+    "evidence_files": [],
+    "memory_files": [],
+    "teleop_pair_ids": []
+  },
+  "cases": {"unbound-preview": {"case_id": "unbound-preview"}},
+  "archive_root": "D:/PROJECT/a3_teacher_loop/runs/wp6_preview/archives",
+  "output_root": "D:/PROJECT/a3_teacher_loop/runs/wp6_preview/teleop"
+}

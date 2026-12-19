@@ -1,0 +1,55 @@
+- insert:
+    - id: preset-a3-teacher-preview
+      name: '@deepseek-ai/dsh-agent-preset'
+      disabled: !!js process.platform !== 'win32'
+      config:
+        id: a3-teacher-preview
+        name: A3 教师预览
+        description: 本地 A3 仿真图像与状态预览，不开放动作或分支创建。
+        order: 10
+        plugins:
+          - id: a3-preview-persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: 这是本地 A3 观察预览；仅使用 A3 MCP 工具和 a3-teacher 技能，不使用其他宿主工具、文件读取或历史施工上下文。先 doctor，再 session_open 和 observe。区分图像内容、工具元数据与推测。
+          - id: a3-preview-skills
+            name: cordis:group
+            group: true
+            isolate: { skills: true }
+            config:
+              - id: a3-preview-skill-registry
+                name: '@deepseek-ai/dsh-skill'
+              - id: a3-preview-skill-filesystem
+                name: '@deepseek-ai/dsh-skill-filesystem'
+                config:
+                  includeDefaultRoots: false
+                  customSkillDirs: ['D:/PROJECT/.dsh/skills']
+              - id: a3-preview-skill-tool
+                name: '@deepseek-ai/dsh-tool-skill'
+          - id: a3-preview-mcp
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: a3
+              transport: stdio
+              command: 'C:/Windows/System32/wsl.exe'
+              args:
+                - '-d'
+                - Ubuntu-Recovered
+                - '--cd'
+                - /mnt/d/AgentProject/a3_teacher_loop
+                - '--'
+                - env
+                - MUJOCO_GL=egl
+                - /mnt/d/AgentProject/AI305_Project_a3/a3_dual_arm_sim-main/.venv/bin/python
+                - '-B'
+                - '-m'
+                - a3_teacher.mcp_server
+                - '--output-root'
+                - /mnt/d/AgentProject/a3_teacher_loop/runs/dsh_preview
+                - '--archive-root'
+                - /mnt/d/AgentProject/a3_teacher_loop/runs/agent_loop/archives
+                - '--preview-only'
+              cwd: 'D:/PROJECT'
+              startupTimeoutMs: 30000
+              toolCallTimeoutMs: 60000
+              failOnStartupError: true

@@ -1,0 +1,28 @@
+/tmp/20261219_144534.ZMSwcDil
+test_append_and_state (test_ledger.LedgerTest.test_append_and_state) ... ok
+test_artifact_must_exist_and_stay_inside (test_ledger.LedgerTest.test_artifact_must_exist_and_stay_inside) ... ok
+test_completion_without_receipt_rejected (test_ledger.LedgerTest.test_completion_without_receipt_rejected) ... ok
+test_course_node_prerequisites_and_state (test_ledger.LedgerTest.test_course_node_prerequisites_and_state) ... ok
+test_duplicate_rejected (test_ledger.LedgerTest.test_duplicate_rejected) ... ok
+test_frame_without_attempt_rejected (test_ledger.LedgerTest.test_frame_without_attempt_rejected) ... ok
+test_middle_corruption_stops (test_ledger.LedgerTest.test_middle_corruption_stops) ... ok
+test_node_advance_requires_stop_and_child_follows_advance (test_ledger.LedgerTest.test_node_advance_requires_stop_and_child_follows_advance) ... ok
+test_prerequisite_rejected (test_ledger.LedgerTest.test_prerequisite_rejected) ... ok
+test_repeat_rows_not_duplicate (test_ledger.LedgerTest.test_repeat_rows_not_duplicate) ... ok
+test_second_writer_rejected (test_ledger.LedgerTest.test_second_writer_rejected) ... ok
+test_summary_is_cache_only (test_ledger.LedgerTest.test_summary_is_cache_only) ... ok
+test_tail_truncation_recovered (test_ledger.LedgerTest.test_tail_truncation_recovered) ... ok
+test_takeover_event_requires_unique_id (test_ledger.LedgerTest.test_takeover_event_requires_unique_id) ... ok
+test_tampered_receipt_detected (test_ledger.LedgerTest.test_tampered_receipt_detected) ... ok
+test_completed_node_without_advance_is_not_frontier_of_next_stage (test_loop.LoopTest.test_completed_node_without_advance_is_not_frontier_of_next_stage) ... ok
+test_contract_mismatch_blocks_old_node (test_loop.LoopTest.test_contract_mismatch_blocks_old_node) ... ok
+test_deleted_graph_rebuilds_from_ledger_without_writes (test_loop.LoopTest.test_deleted_graph_rebuilds_from_ledger_without_writes) ... ok
+test_documented_cli_form_accepts_loop_subcommand (test_loop.LoopTest.test_documented_cli_form_accepts_loop_subcommand) ... ok
+test_latest_evaluation_does_not_replace_best (test_loop.LoopTest.test_latest_evaluation_does_not_replace_best) ... ok
+test_missing_manifest_requires_review (test_loop.LoopTest.test_missing_manifest_requires_review) ... ok
+test_status_and_resume_rebuild_cache_without_advancing (test_loop.LoopTest.test_status_and_resume_rebuild_cache_without_advancing) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.461s
+
+OK

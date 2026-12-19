@@ -1,0 +1,409 @@
+{
+  "start": "2026-12-19T00:32:46.097650+08:00",
+  "parent": "/data/PROJECT/runs/agent_loop/recovery/20261219_002245/2x10_medium_84190000/student",
+  "branch": "branch",
+  "side": "far",
+  "task": "2x10",
+  "seed": 84190000,
+  "profile": "medium",
+  "model": "/data/PROJECT/runs/independent/20261218_005006/train/checkpoints/043691/pretrained_model",
+  "instruction": "Fill the target box.",
+  "cut": 516,
+  "done": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "held": [],
+  "protected": false,
+  "replay": true,
+  "takeover": true,
+  "errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "act": 0.0,
+    "warmstart": 0.0,
+    "time": 0.0,
+    "last_action": 0.0,
+    "state": 0.0,
+    "eef": 0.0,
+    "cookie_pos": 0.0,
+    "cookie_quat": 0.0,
+    "box_pos": 0.0,
+    "box_quat": 0.0,
+    "source_pos": 0.0,
+    "source_quat": 0.0,
+    "in_box": 0.0,
+    "columns": 0.0,
+    "finger": 0.0,
+    "contact": 0.0,
+    "box_contact": 0.0,
+    "grip_box": 0.0,
+    "safety": 0.0,
+    "hold": 0.0,
+    "applied": 0.0
+  },
+  "chain_ok": true,
+  "export": true,
+  "force_at": 517,
+  "chunk_start": 500,
+  "frame_mae": {
+    "front": 2.5431315104166668e-05,
+    "left_wrist": 1.0172526041666666e-05,
+    "right_wrist": 1.52587890625e-05
+  },
+  "columns": [
+    10,
+    0
+  ],
+  "init_error": 0.0,
+  "steps": 1030,
+  "success": true,
+  "cookies_in_target": 20,
+  "failure_reason": null,
+  "safety_reason": null,
+  "phase": "OPEN",
+  "reason": null,
+  "reports": [
+    {
+      "cookies": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "lifted": 5,
+      "lift_heights_m": [
+        0.08031151607843035,
+        0.08031165823717334,
+        0.08031259686987147,
+        0.08031181952093891,
+        0.0803129291736232
+      ],
+      "released": true,
+      "grasp": 3,
+      "planned_count": 5,
+      "skipped": false
+    },
+    {
+      "cookies": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "lifted": 5,
+      "lift_heights_m": [
+        0.08032102223002346,
+        0.08031864573252334,
+        0.08031543087551707,
+        0.08031448775908001,
+        0.08031440097698661
+      ],
+      "released": false,
+      "grasp": 4,
+      "planned_count": 5,
+      "skipped": false
+    }
+  ],
+  "phases": [
+    [
+      516,
+      "SELECT_COOKIE"
+    ],
+    [
+      517,
+      "PRE_CLOSE"
+    ],
+    [
+      527,
+      "DESCEND"
+    ],
+    [
+      559,
+      "CLOSE"
+    ],
+    [
+      590,
+      "LIFT"
+    ],
+    [
+      659,
+      "MOVE_TO_SLOT"
+    ],
+    [
+      717,
+      "DESCEND_TO_PLACE"
+    ],
+    [
+      744,
+      "OPEN"
+    ],
+    [
+      752,
+      "RETRACT"
+    ],
+    [
+      769,
+      "VERIFY_RELEASE"
+    ],
+    [
+      775,
+      "SELECT_COOKIE"
+    ],
+    [
+      776,
+      "APPROACH"
+    ],
+    [
+      797,
+      "PRE_CLOSE"
+    ],
+    [
+      807,
+      "DESCEND"
+    ],
+    [
+      839,
+      "CLOSE"
+    ],
+    [
+      870,
+      "LIFT"
+    ],
+    [
+      939,
+      "MOVE_TO_SLOT"
+    ],
+    [
+      997,
+      "DESCEND_TO_PLACE"
+    ],
+    [
+      1024,
+      "OPEN"
+    ]
+  ],
+  "safety": false,
+  "rounds": [
+    {
+      "c": 63,
+      "r": 219,
+      "touch": 40,
+      "lift": 115,
+      "transport": 163,
+      "hit": 216,
+      "held": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "base": [],
+      "new": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lost": [],
+      "cols": [
+        5,
+        0
+      ],
+      "jump": 0,
+      "end": 240,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    },
+    {
+      "c": 317,
+      "r": 474,
+      "touch": 307,
+      "lift": 369,
+      "transport": 416,
+      "hit": 470,
+      "held": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "new": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "lost": [],
+      "cols": [
+        10,
+        0
+      ],
+      "jump": 0,
+      "end": 495,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    },
+    {
+      "c": 574,
+      "r": 749,
+      "touch": 563,
+      "lift": 625,
+      "transport": 673,
+      "hit": 746,
+      "held": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "new": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "lost": [],
+      "cols": [
+        10,
+        5
+      ],
+      "jump": 0,
+      "end": 770,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    },
+    {
+      "c": 853,
+      "r": 1029,
+      "touch": 843,
+      "lift": 905,
+      "transport": 953,
+      "hit": 1026,
+      "held": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "new": [
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "lost": [],
+      "cols": [
+        10,
+        10
+      ],
+      "jump": 0,
+      "end": 1030,
+      "stable": true,
+      "before_ok": true,
+      "net": 5,
+      "ok": true
+    }
+  ],
+  "L": 514,
+  "starts": 465,
+  "first_delta": [
+    0.0020484604860189215,
+    0.003718399297805597,
+    0.00040797714699802867,
+    0.008206406573820102,
+    0.001001790368140687,
+    0.0035726348831150168,
+    0.00025652517889640514,
+    0.05909186601638794,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "max_delta": [
+    0.024512912247829144,
+    0.050000000000000044,
+    0.050000000000000044,
+    0.050000000000000044,
+    0.04999999999999999,
+    0.0447390153671571,
+    0.04371179445372553,
+    0.08000000000000002,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "right_drift": 0.0,
+  "end": "2026-12-19T00:36:29.103422+08:00"
+}

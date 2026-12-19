@@ -1,0 +1,163 @@
+{
+  "case_id": "baseline_parent_2x5_basic_fixed1000_seed22001",
+  "request_id": "20261219_145000_000001",
+  "provider": "yundou-gpt",
+  "model": "gpt-6.3-astra",
+  "status": "ok",
+  "agent": "visual-22001",
+  "failure_phase": "unknown",
+  "raw_response": "{\"case_id\":\"baseline_parent_2x5_basic_fixed1000_seed22001\",\"request_id\":\"20261219_145000_000001\",\"provider\":\"yundou-gpt\",\"model\":\"gpt-6.3-astra\",\"assessment\":\"insufficient_evidence\",\"failure_phase\":\"unknown\",\"viewed_steps\":[0,1000,1800,2300,2600,2801,3000,3400,3800,4200,4204,5999],\"evidence_steps\":[0,1000,1800,2300,2600,2801,3000,3800,4204,5999],\"first_error_step\":null,\"first_visible_step\":null,\"consequence_step\":5999,\"near_step\":null,\"far_step\":null,\"explanation\":\"第0步目标盒为空，第1000步已有一组黄色物件。第1800、2600、3800步夹爪位于料盘一侧，第2300、4204步腕视图中两指之间未见明确夹持的物件。第2801步夹爪伸入目标盒，第3000步撤开后仍只见一组物件。第5999步正面和腕视图显示物件集中在盒子一端，另一端仍明显空着。采样间隔较大，未连续拍到夹取、提起和转移过程，无法区分未夹住、途中滑落或其他原因，也无法定位全回合首次错误动作及首次可见异常。\"}",
+  "elapsed_seconds": 96.723,
+  "elapsed_basis": "DSH subagent/descriptor → turn/end",
+  "host_origin": {
+    "parent": "session-REF_3",
+    "child": "REF_4",
+    "dispatch_call_id": "REF_5",
+    "dispatch_seq": 362,
+    "viewed_steps": [
+      0,
+      1000,
+      1800,
+      2300,
+      2600,
+      2801,
+      3000,
+      3400,
+      3800,
+      4200,
+      4204,
+      5999
+    ],
+    "reads": [
+      {
+        "tool": "read",
+        "file": "request.json",
+        "call_seq": 21,
+        "result_seq": 22,
+        "call_id": "REF_6"
+      },
+      {
+        "tool": "read",
+        "file": "request.json",
+        "call_seq": 26,
+        "result_seq": 27,
+        "call_id": "REF_7"
+      },
+      {
+        "tool": "read_image",
+        "file": "0000_front.png",
+        "call_seq": 31,
+        "result_seq": 32,
+        "call_id": "REF_8"
+      },
+      {
+        "tool": "read_image",
+        "file": "5999_front.png",
+        "call_seq": 36,
+        "result_seq": 37,
+        "call_id": "REF_9"
+      },
+      {
+        "tool": "read_image",
+        "file": "5999_left_wrist.png",
+        "call_seq": 41,
+        "result_seq": 42,
+        "call_id": "REF_10"
+      },
+      {
+        "tool": "read_image",
+        "file": "1000_front.png",
+        "call_seq": 46,
+        "result_seq": 47,
+        "call_id": "REF_11"
+      },
+      {
+        "tool": "read_image",
+        "file": "1800_front.png",
+        "call_seq": 51,
+        "result_seq": 52,
+        "call_id": "REF_12"
+      },
+      {
+        "tool": "read_image",
+        "file": "2300_front.png",
+        "call_seq": 56,
+        "result_seq": 57,
+        "call_id": "REF_13"
+      },
+      {
+        "tool": "read_image",
+        "file": "2300_left_wrist.png",
+        "call_seq": 61,
+        "result_seq": 62,
+        "call_id": "REF_14"
+      },
+      {
+        "tool": "read_image",
+        "file": "2600_front.png",
+        "call_seq": 66,
+        "result_seq": 67,
+        "call_id": "REF_15"
+      },
+      {
+        "tool": "read_image",
+        "file": "2801_front.png",
+        "call_seq": 71,
+        "result_seq": 72,
+        "call_id": "REF_16"
+      },
+      {
+        "tool": "read_image",
+        "file": "2801_left_wrist.png",
+        "call_seq": 76,
+        "result_seq": 77,
+        "call_id": "REF_17"
+      },
+      {
+        "tool": "read_image",
+        "file": "3000_front.png",
+        "call_seq": 81,
+        "result_seq": 82,
+        "call_id": "REF_18"
+      },
+      {
+        "tool": "read_image",
+        "file": "3400_front.png",
+        "call_seq": 86,
+        "result_seq": 87,
+        "call_id": "REF_19"
+      },
+      {
+        "tool": "read_image",
+        "file": "3800_front.png",
+        "call_seq": 91,
+        "result_seq": 92,
+        "call_id": "REF_20"
+      },
+      {
+        "tool": "read_image",
+        "file": "4200_front.png",
+        "call_seq": 96,
+        "result_seq": 97,
+        "call_id": "REF_21"
+      },
+      {
+        "tool": "read_image",
+        "file": "4204_left_wrist.png",
+        "call_seq": 101,
+        "result_seq": 102,
+        "call_id": "REF_22"
+      }
+    ],
+    "dispatch_args": {
+      "name": "visual-22001",
+      "cwd": "D:\\PROJECT\\implement-stage\\20261219_144534\\visual\\20261219_145000_000001",
+      "description": "视觉诊断档案 22001",
+      "provider": "yundou-gpt",
+      "model": "gpt-6.3-astra",
+      "prompt": "你是 recovery-subagent/v1 的单案只读视觉诊断员。唯一可访问 D:\\PROJECT\\implement-stage\\20261219_144534\\visual\\20261219_145000_000001\\request.json（仅含动作前本体、实际动作、授权 PNG 名和任务），及同目录由其 rows[].images 明确列出的 PNG。只调用 read、read_image；禁止 glob/grep/shell/其他路径/其他工具/记忆资料/其他案件。不读结果、物理真值或专家分支。先读请求，再按需要实际调用 read_image（同一消息中可并行），不得从文本猜视觉。最后仅输出裸 JSON，字段恰为 case_id='baseline_parent_2x5_basic_fixed1000_seed22001',request_id='20261219_145000_000001',provider='yundou-gpt',model='gpt-6.3-astra',assessment（insufficient_evidence/no_anomaly_observed/suspected_anomaly）,failure_phase（unknown/approach/grasp/lift/transport/placement/withdrawal/stall）,viewed_steps（实际读取PNG的去重步号）,evidence_steps（确实支持说明的实际查看子集）,first_error_step,first_visible_step,consequence_step,near_step,far_step,explanation。前三步分别为可定位的首次错误动作、首次可见异常、最终可见后果，任何不确定均 null，不从稀疏观测声称全回合首次；若没有完整可信时间链，assessment=insufficient_evidence，near_step/far_step 必为 null。若完全读不到 PNG，说明阻塞，不伪造看过。独立诊断，不给成功率优化建议。"
+    },
+    "started_ms": 1797663041835,
+    "finished_ms": 1797663138558
+  }
+}
