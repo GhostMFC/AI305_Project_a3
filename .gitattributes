@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pkl binary
+*.npy binary
+*.npz binary
+*.pt binary

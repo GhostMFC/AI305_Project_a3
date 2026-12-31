@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+sim/
+*.csv
+!results/*.csv
+.ruff_cache/

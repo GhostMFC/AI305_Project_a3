@@ -1,0 +1,39 @@
+{
+ "2x10": {
+  "px": 0.6,
+  "py": -0.45,
+  "pz": -0.6,
+  "ty": -1,
+  "tz": 1
+ },
+ "2x10-sparse-exact-twenty": {
+  "py": -0.45,
+  "rank": 1,
+  "tz": -1.0
+ },
+ "2x10-tilted": {
+  "px": 0.6,
+  "tz": -1
+ },
+ "2x10-whole-row-lean": {
+  "py": -0.45
+ },
+ "2x5": {
+  "px": -0.6,
+  "pz": -0.6
+ },
+ "bonus": {
+  "px": 0.6,
+  "tx": -1,
+  "ty": -1
+ },
+ "cross-column": {
+  "px": 0.6,
+  "pz": -0.6
+ },
+ "sparse-exact-ten": {
+  "pz": -0.6,
+  "rank": 1,
+  "tz": -1.0
+ }
+}
